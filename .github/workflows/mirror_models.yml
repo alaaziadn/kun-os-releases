@@ -35,6 +35,10 @@ jobs:
           mirror_model() {
             local file="$1"
             local url="$2"
+            if gh release view "$TAG" -R "$REPO" --json assets -q ".assets[].name" | grep -qE "^${file}(\.part00)?$"; then
+              echo "=== Skipping $file (already uploaded in $TAG) ==="
+              return 0
+            fi
             echo "=== Downloading $file ==="
             curl -fSL --retry 5 --retry-delay 5 -o "/tmp/models/$file" "$url"
             local size
@@ -56,6 +60,9 @@ jobs:
 
           mirror_model "bge-m3-Q4_K_M.gguf" "https://huggingface.co/gpustack/bge-m3-GGUF/resolve/main/bge-m3-Q4_K_M.gguf"
           mirror_model "MiniCPM5-2B-Q4_K_M.gguf" "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q4_K_M.gguf"
-          mirror_model "medgemma-4b-it-Q4_K_M.gguf" "https://huggingface.co/unsloth/medgemma-4b-it-GGUF/resolve/main/medgemma-4b-it-Q4_K_M.gguf"
+          mirror_model "medgemma-1.5-4b-it-Q4_K_M.gguf" "https://huggingface.co/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/medgemma-1.5-4b-it-Q4_K_M.gguf"
           mirror_model "Qwen3.5-9B-Q4_K_M.gguf" "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf"
           mirror_model "gemma-4-12b-it-Q4_K_M.gguf" "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF/resolve/main/gemma-4-12b-it-Q4_K_M.gguf"
+          mirror_model "ggml-large-v3-turbo-q5_0.bin" "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin"
+          mirror_model "ar_JO-kareem-medium.onnx" "https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx"
+          mirror_model "ar_JO-kareem-medium.onnx.json" "https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx.json"
