@@ -66,3 +66,25 @@ jobs:
           mirror_model "ggml-large-v3-turbo-q5_0.bin" "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin"
           mirror_model "ar_JO-kareem-medium.onnx" "https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx"
           mirror_model "ar_JO-kareem-medium.onnx.json" "https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx.json"
+
+          # Mirror desktop runtime binaries (llama.cpp + piper) for Windows & Linux
+          if ! gh release view "$TAG" -R "$REPO" --json assets -q ".assets[].name" | grep -q "^piper_windows_amd64.zip$"; then
+            curl -fSL -o /tmp/models/piper_windows_amd64.zip "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip"
+            gh release upload "$TAG" -R "$REPO" /tmp/models/piper_windows_amd64.zip --clobber
+            rm -f /tmp/models/piper_windows_amd64.zip
+          fi
+          if ! gh release view "$TAG" -R "$REPO" --json assets -q ".assets[].name" | grep -q "^piper_linux_x86_64.tar.gz$"; then
+            curl -fSL -o /tmp/models/piper_linux_x86_64.tar.gz "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz"
+            gh release upload "$TAG" -R "$REPO" /tmp/models/piper_linux_x86_64.tar.gz --clobber
+            rm -f /tmp/models/piper_linux_x86_64.tar.gz
+          fi
+          if ! gh release view "$TAG" -R "$REPO" --json assets -q ".assets[].name" | grep -q "^llama-cpp-win-cpu-x64.zip$"; then
+            curl -fSL -o /tmp/models/llama-cpp-win-cpu-x64.zip "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-cpu-x64.zip"
+            gh release upload "$TAG" -R "$REPO" /tmp/models/llama-cpp-win-cpu-x64.zip --clobber
+            rm -f /tmp/models/llama-cpp-win-cpu-x64.zip
+          fi
+          if ! gh release view "$TAG" -R "$REPO" --json assets -q ".assets[].name" | grep -q "^llama-cpp-linux-x64.tar.gz$"; then
+            curl -fSL -o /tmp/models/llama-cpp-linux-x64.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-ubuntu-x64.tar.gz"
+            gh release upload "$TAG" -R "$REPO" /tmp/models/llama-cpp-linux-x64.tar.gz --clobber
+            rm -f /tmp/models/llama-cpp-linux-x64.tar.gz
+          fi
