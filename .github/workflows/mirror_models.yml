@@ -16,22 +16,19 @@ jobs:
       contents: write
 
     steps:
-      - name: 🧹 Free runner disk space for large models
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          df -h
-
       - name: 🚀 Ensure target Release exists
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.inputs.release_tag }}
+          REPO: ${{ github.repository }}
         run: |
-          gh release view "$TAG" || gh release create "$TAG" --title "Sovereign AI GGUF Models ($TAG)" --notes "Latest quantized GGUF models mirrored directly from Hugging Face."
+          gh release view "$TAG" -R "$REPO" || gh release create "$TAG" -R "$REPO" --target main --title "Sovereign AI GGUF Models ($TAG)" --notes "Latest quantized GGUF models mirrored directly from Hugging Face."
 
       - name: 📦 Mirror & Split Models (>1.8GB) one-by-one
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.inputs.release_tag }}
+          REPO: ${{ github.repository }}
         run: |
           set -e
           mkdir -p /tmp/models
@@ -44,13 +41,13 @@ jobs:
             size=$(stat -c%s "/tmp/models/$file")
             echo "$file size: $size bytes"
             if [ "$size" -le 1992294400 ]; then
-              gh release upload "$TAG" "/tmp/models/$file" --clobber
+              gh release upload "$TAG" -R "$REPO" "/tmp/models/$file" --clobber
             else
               echo "Splitting $file into <=1800MB parts..."
               split -b 1800M -d -a 2 "/tmp/models/$file" "/tmp/models/${file}.part"
               rm -f "/tmp/models/$file"
               for part in /tmp/models/"${file}".part*; do
-                gh release upload "$TAG" "$part" --clobber
+                gh release upload "$TAG" -R "$REPO" "$part" --clobber
                 rm -f "$part"
               done
             fi
