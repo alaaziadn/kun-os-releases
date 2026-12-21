@@ -1,0 +1,99 @@
+name: Verify Release & Update SHA256SUMS
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to verify and update SHA256SUMS.txt"
+        required: true
+        default: "v5.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-checksum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Determine target release tag
+        id: meta
+        env:
+          INPUT_TAG: ${{ github.event.inputs.release_tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          TAG="${INPUT_TAG:-$EVENT_TAG}"
+          if [ -z "$TAG" ]; then
+            echo "::error::No release tag provided."
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Audit release asset names and generate SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${REPO}/releases/tags/${TAG}" > /tmp/release.json
+
+          python3 - <<'PY'
+          import json, sys
+
+          with open("/tmp/release.json", encoding="utf-8") as f:
+              rel = json.load(f)
+
+          forbidden_ext = (
+              ".env", ".jks", ".keystore", ".pem", ".key", ".p12", ".pfx",
+              ".symbols", ".map", ".dart", ".java", ".kt", ".sql", ".sqlite", ".db",
+          )
+          generic_names = {"app-release.apk", "app-debug.apk", "release.apk"}
+
+          errors = []
+          warnings = []
+          lines = []
+
+          for asset in sorted(rel.get("assets", []), key=lambda x: x["name"].lower()):
+              name = asset["name"]
+              if name == "SHA256SUMS.txt":
+                  continue
+
+              low = name.lower()
+              if low.endswith(forbidden_ext) or "debug" in low:
+                  errors.append(f"Forbidden asset detected: {name}")
+              if low in generic_names:
+                  warnings.append(f"Generic asset filename detected (rename recommended): {name}")
+
+              digest = asset.get("digest") or ""
+              if not digest.startswith("sha256:"):
+                  errors.append(f"Missing GitHub sha256 digest for asset: {name}")
+                  continue
+
+              sha256 = digest.split(":", 1)[1].lower()
+              lines.append(f"{sha256}  {name}")
+
+          for w in warnings:
+              print(f"::warning::{w}")
+
+          if errors:
+              for e in errors:
+                  print(f"::error::{e}")
+              sys.exit(1)
+
+          with open("/tmp/SHA256SUMS.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+
+          print(f"Generated /tmp/SHA256SUMS.txt with {len(lines)} verified entries.")
+          PY
+
+      - name: Upload updated SHA256SUMS.txt to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          gh release upload "$TAG" /tmp/SHA256SUMS.txt --repo "$REPO" --clobber
