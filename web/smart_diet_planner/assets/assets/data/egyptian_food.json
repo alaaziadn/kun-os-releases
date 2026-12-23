@@ -1,0 +1,235 @@
+[
+  {
+    "id": "eg_001",
+    "name": "كشري مصري",
+    "name_en": "Koshari",
+    "imageUrl": "https://img.freepik.com/free-photo/vibrant-egyptian-koshary-bowl-with-spiced-lentils-rice-pasta_1268-31627.jpg",
+    "ingredients": [
+      "أرز",
+      "عدس بجبة",
+      "مكرونة",
+      "حمص",
+      "صلصة طماطم",
+      "بصل مقلي",
+      "دقة"
+    ],
+    "nutritionInfo": {
+      "calories": 450,
+      "protein": 15,
+      "carbohydrates": 80,
+      "fat": 10
+    },
+    "suitableDiets": [
+      "balanced",
+      "vegetarian"
+    ],
+    "description": "الأكلة الشعبية الأولى في مصر، مزيج من الأرز والعدس والمكرونة مع الصلصة والبصل المقلي.",
+    "recipe_url": "https://www.amiraspantry.com/egyptian-koshary/"
+  },
+  {
+    "id": "eg_002",
+    "name": "فول مدمس بالزيت",
+    "name_en": "Ful Medames",
+    "imageUrl": "https://img.freepik.com/free-photo/traditional-egyptian-foul-medames-with-olive-oil-bread_1268-31628.jpg",
+    "ingredients": [
+      "فول مدمس",
+      "زيت زيتون",
+      "ليمون",
+      "كمون",
+      "ثوم",
+      "طحينة"
+    ],
+    "nutritionInfo": {
+      "calories": 320,
+      "protein": 18,
+      "carbohydrates": 45,
+      "fat": 12
+    },
+    "suitableDiets": [
+      "balanced",
+      "vegetarian",
+      "weightLoss"
+    ],
+    "description": "طبق الإفطار الأساسي، فول مطهو ببطء مع الزيت والليمون والتوابل.",
+    "recipe_url": "https://www.amiraspantry.com/egyptian-foul-mudammas/"
+  },
+  {
+    "id": "eg_003",
+    "name": "ملوخية مصرية",
+    "name_en": "Molokhia",
+    "imageUrl": "https://img.freepik.com/free-photo/delicious-molokhia-soup-with-chicken-egyptian-style_1268-31629.jpg",
+    "ingredients": [
+      "أوراق ملوخية",
+      "شوربة دجاج",
+      "ثوم",
+      "كزبرة ناشفة",
+      "سمن"
+    ],
+    "nutritionInfo": {
+      "calories": 150,
+      "protein": 8,
+      "carbohydrates": 10,
+      "fat": 9
+    },
+    "suitableDiets": [
+      "balanced",
+      "weightLoss",
+      "lowCarb"
+    ],
+    "description": "شوربة خضراء شهيرة تُقدم مع الأرز بالشعيرية أو الخبز والدجاج.",
+    "recipe_url": "https://www.amiraspantry.com/egyptian-molokhia/"
+  },
+  {
+    "id": "eg_004",
+    "name": "طعمية (فلافل)",
+    "name_en": "Ta'ameya",
+    "imageUrl": "https://img.freepik.com/free-photo/crunchy-egyptian-taameya-falafel-with-sesame_1268-31630.jpg",
+    "ingredients": [
+      "فول مدشوش",
+      "خضرة (بقدونس، كزبرة، كرات)",
+      "بصل",
+      "ثوم",
+      "سمسم"
+    ],
+    "nutritionInfo": {
+      "calories": 280,
+      "protein": 12,
+      "carbohydrates": 35,
+      "fat": 15
+    },
+    "suitableDiets": [
+      "balanced",
+      "vegetarian"
+    ],
+    "description": "أقراص مقلية مقرمشة من الفول والأعشاب، من أشهر أكلات الشارع المصري.",
+    "recipe_url": "https://www.amiraspantry.com/taameya-egyptian-falafel/"
+  },
+  {
+    "id": "eg_005",
+    "name": "حواوشي بلدي",
+    "name_en": "Hawawshi",
+    "imageUrl": "https://img.freepik.com/free-photo/grilled-egyptian-hawawshi-meat-stuffed-bread_1268-31631.jpg",
+    "ingredients": [
+      "لحم مفروم",
+      "بصل",
+      "فلفل أخضر",
+      "بهارات حواوشي",
+      "خبز بلدي"
+    ],
+    "nutritionInfo": {
+      "calories": 520,
+      "protein": 25,
+      "carbohydrates": 40,
+      "fat": 28
+    },
+    "suitableDiets": [
+      "balanced",
+      "highProtein"
+    ],
+    "description": "خبز محشو باللحم المفروم المتبل ومسوى في الفرن حتى القرمشة.",
+    "recipe_url": "https://www.amiraspantry.com/hawawshi-egyptian-meat-stuffed-pita/"
+  },
+  {
+    "id": "eg_008",
+    "name": "بامية باللحمة",
+    "name_en": "Okra with Meat",
+    "imageUrl": "https://img.freepik.com/free-photo/delicious-cooked-okra-with-meat-stew_1268-31634.jpg",
+    "ingredients": [
+      "بامية",
+      "لحم مكعبات",
+      "صلصة طماطم",
+      "بصل",
+      "ثوم"
+    ],
+    "nutritionInfo": {
+      "calories": 380,
+      "protein": 28,
+      "carbohydrates": 15,
+      "fat": 22
+    },
+    "suitableDiets": [
+      "balanced",
+      "highProtein",
+      "lowCarb"
+    ],
+    "description": "طاجن بامية مطبوخ باللحم والصلصة، طبق غداء دسم وصحي.",
+    "recipe_url": "https://www.amiraspantry.com/okra-stew-bamia/"
+  },
+  {
+    "id": "eg_009",
+    "name": "شوربة عدس",
+    "name_en": "Lentil Soup",
+    "imageUrl": "https://img.freepik.com/free-photo/healthy-lentil-soup-with-carrots-and-spices_1268-31635.jpg",
+    "ingredients": [
+      "عدس أصفر",
+      "جزر",
+      "بصل",
+      "ثوم",
+      "كمون"
+    ],
+    "nutritionInfo": {
+      "calories": 210,
+      "protein": 14,
+      "carbohydrates": 35,
+      "fat": 2
+    },
+    "suitableDiets": [
+      "balanced",
+      "vegetarian",
+      "weightLoss"
+    ],
+    "description": "شوربة العدس المصرية الدافئة، غنية بالبروتين النباتي والألياف.",
+    "recipe_url": "https://www.amiraspantry.com/egyptian-lentil-soup/"
+  },
+  {
+    "id": "eg_010",
+    "name": "كبدة إسكندراني",
+    "name_en": "Alexandrian Liver",
+    "imageUrl": "https://img.freepik.com/free-photo/spicy-alexandrian-style-liver-with-peppers_1268-31636.jpg",
+    "ingredients": [
+      "كبدة بقري",
+      "فلفل حار",
+      "ثوم",
+      "خل",
+      "ليمون"
+    ],
+    "nutritionInfo": {
+      "calories": 290,
+      "protein": 32,
+      "carbohydrates": 8,
+      "fat": 14
+    },
+    "suitableDiets": [
+      "highProtein",
+      "keto",
+      "lowCarb"
+    ],
+    "description": "كبدة مقطعة شرائح رفيعة ومطبوخة بالفلفل الحار والثوم والخل.",
+    "recipe_url": "https://www.amiraspantry.com/egyptian-liver-kibda-iskandarani/"
+  },
+  {
+    "id": "eg_011",
+    "name": "أرز باللبن صحي",
+    "name_en": "Healthy Rice Pudding",
+    "imageUrl": "https://img.freepik.com/free-photo/creamy-rice-pudding-with-cinnamon-and-nuts_1268-31637.jpg",
+    "ingredients": [
+      "أرز",
+      "حليب قليل الدسم",
+      "عسل نحل",
+      "قرفة",
+      "فانيليا"
+    ],
+    "nutritionInfo": {
+      "calories": 180,
+      "protein": 6,
+      "carbohydrates": 32,
+      "fat": 3
+    },
+    "suitableDiets": [
+      "balanced",
+      "vegetarian"
+    ],
+    "description": "نسخة صحية من الأرز باللبن التقليدي باستخدام العسل والحليب خفيف الدسم.",
+    "recipe_url": "https://www.amiraspantry.com/egyptian-rice-pudding/"
+  }
+]

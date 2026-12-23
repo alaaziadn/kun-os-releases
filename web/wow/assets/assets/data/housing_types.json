@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "housingTypes": [
+    {
+      "id": "economic",
+      "name": "Economic Housing",
+      "nameAr": "سكن اقتصادي",
+      "type": "economic",
+      "peoplePerUnit": 5.0,
+      "unitSizeM2": 45.0,
+      "costPerUnit": 15000,
+      "electricityKWhPerUnitPerDay": 8.0,
+      "waterLitersPerUnitPerDay": 500,
+      "gasM3PerUnitPerDay": 0.5,
+      "annualMaintenanceFactor": 0.02,
+      "buildingDensityUnitsPerHectare": 80,
+      "description": "Basic single-room units for low-income populations",
+      "descriptionAr": "وحدات أساسية للأسر محدودة الدخل"
+    },
+    {
+      "id": "standard",
+      "name": "Standard Housing",
+      "nameAr": "سكن متوسط",
+      "type": "standard",
+      "peoplePerUnit": 4.0,
+      "unitSizeM2": 90.0,
+      "costPerUnit": 45000,
+      "electricityKWhPerUnitPerDay": 15.0,
+      "waterLitersPerUnitPerDay": 800,
+      "gasM3PerUnitPerDay": 1.0,
+      "annualMaintenanceFactor": 0.025,
+      "buildingDensityUnitsPerHectare": 40,
+      "description": "Two-bedroom apartments suitable for average families",
+      "descriptionAr": "شقق غرفتين مناسبة للأسر المتوسطة"
+    },
+    {
+      "id": "premium",
+      "name": "Premium Housing",
+      "nameAr": "سكن فاخر",
+      "type": "premium",
+      "peoplePerUnit": 3.5,
+      "unitSizeM2": 160.0,
+      "costPerUnit": 120000,
+      "electricityKWhPerUnitPerDay": 35.0,
+      "waterLitersPerUnitPerDay": 1500,
+      "gasM3PerUnitPerDay": 2.5,
+      "annualMaintenanceFactor": 0.03,
+      "buildingDensityUnitsPerHectare": 15,
+      "description": "Spacious 3+ bedroom units with modern amenities",
+      "descriptionAr": "وحدات واسعة بثلاث غرف أو أكثر مع مرافق حديثة"
+    },
+    {
+      "id": "emergency_shelter",
+      "name": "Emergency Shelter",
+      "nameAr": "مأوى طارئ",
+      "type": "emergency",
+      "peoplePerUnit": 8.0,
+      "unitSizeM2": 30.0,
+      "costPerUnit": 3500,
+      "electricityKWhPerUnitPerDay": 4.0,
+      "waterLitersPerUnitPerDay": 400,
+      "gasM3PerUnitPerDay": 0.2,
+      "annualMaintenanceFactor": 0.05,
+      "buildingDensityUnitsPerHectare": 120,
+      "description": "Temporary shelters for disaster relief or refugee settings",
+      "descriptionAr": "مآوٍ مؤقتة لحالات الطوارئ والأزمات"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "tests": [
+    {
+      "id": "complete_blood_count",
+      "name": "Complete Blood Count (CBC)",
+      "nameAr": "صورة دم كاملة",
+      "category": "blood",
+      "categoryAr": "دم",
+      "costPerTest": 5.50,
+      "intervalMonths": 6,
+      "riskGroup": "all",
+      "purpose": "Screen for anemia, infection, blood disorders",
+      "turnaroundHours": 24
+    },
+    {
+      "id": "blood_glucose",
+      "name": "Fasting Blood Glucose",
+      "nameAr": "سكر الدم الصائم",
+      "category": "metabolic",
+      "categoryAr": "استقلاب",
+      "costPerTest": 4.00,
+      "intervalMonths": 6,
+      "riskGroup": "all",
+      "purpose": "Diabetes screening and monitoring",
+      "turnaroundHours": 4
+    },
+    {
+      "id": "lipid_profile",
+      "name": "Lipid Profile",
+      "nameAr": "دهون الدم",
+      "category": "metabolic",
+      "categoryAr": "استقلاب",
+      "costPerTest": 8.00,
+      "intervalMonths": 12,
+      "riskGroup": "adults",
+      "purpose": "Cardiovascular risk assessment",
+      "turnaroundHours": 24
+    },
+    {
+      "id": "liver_function",
+      "name": "Liver Function Tests (LFT)",
+      "nameAr": "وظائف الكبد",
+      "category": "blood",
+      "categoryAr": "دم",
+      "costPerTest": 9.00,
+      "intervalMonths": 12,
+      "riskGroup": "high-risk",
+      "purpose": "Liver health assessment",
+      "turnaroundHours": 24
+    },
+    {
+      "id": "kidney_function",
+      "name": "Kidney Function (Creatinine + BUN)",
+      "nameAr": "وظائف الكلى",
+      "category": "blood",
+      "categoryAr": "دم",
+      "costPerTest": 7.00,
+      "intervalMonths": 12,
+      "riskGroup": "adults",
+      "purpose": "Kidney health monitoring",
+      "turnaroundHours": 24
+    },
+    {
+      "id": "stool_examination",
+      "name": "Stool Examination",
+      "nameAr": "تحليل البراز",
+      "category": "parasitology",
+      "categoryAr": "طفيليات",
+      "costPerTest": 3.50,
+      "intervalMonths": 6,
+      "riskGroup": "all",
+      "purpose": "Detect intestinal parasites and GI disorders",
+      "turnaroundHours": 48
+    },
+    {
+      "id": "urinalysis",
+      "name": "Urinalysis (Urine Analysis)",
+      "nameAr": "تحليل البول",
+      "category": "urine",
+      "categoryAr": "بول",
+      "costPerTest": 4.00,
+      "intervalMonths": 6,
+      "riskGroup": "all",
+      "purpose": "Kidney, bladder, and metabolic assessment",
+      "turnaroundHours": 12
+    },
+    {
+      "id": "chest_xray",
+      "name": "Chest X-Ray",
+      "nameAr": "أشعة الصدر",
+      "category": "imaging",
+      "categoryAr": "تصوير",
+      "costPerTest": 15.00,
+      "intervalMonths": 12,
+      "riskGroup": "adults",
+      "purpose": "Respiratory health screening",
+      "turnaroundHours": 4
+    }
+  ]
+}

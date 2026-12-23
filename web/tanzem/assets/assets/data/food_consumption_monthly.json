@@ -1,0 +1,56 @@
+[
+  {
+    "id": "wheat",
+    "name": "Bread/Wheat",
+    "monthly_kg": 12.0,
+    "unit": "kg"
+  },
+  {
+    "id": "rice",
+    "name": "Rice",
+    "monthly_kg": 3.0,
+    "unit": "kg"
+  },
+  {
+    "id": "meat",
+    "name": "Meat",
+    "monthly_kg": 2.0,
+    "unit": "kg"
+  },
+  {
+    "id": "chicken",
+    "name": "Chicken",
+    "monthly_kg": 2.5,
+    "unit": "kg"
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "monthly_kg": 8.0,
+    "unit": "liters"
+  },
+  {
+    "id": "vegetables",
+    "name": "Vegetables",
+    "monthly_kg": 10.0,
+    "unit": "kg"
+  },
+  {
+    "id": "fruit",
+    "name": "Fruit",
+    "monthly_kg": 6.0,
+    "unit": "kg"
+  },
+  {
+    "id": "sugar",
+    "name": "Sugar",
+    "monthly_kg": 1.5,
+    "unit": "kg"
+  },
+  {
+    "id": "oil",
+    "name": "Cooking Oil",
+    "monthly_kg": 1.0,
+    "unit": "liters"
+  }
+]

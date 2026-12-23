@@ -1,0 +1,51 @@
+[
+  {
+    "id": "doctor",
+    "name": "Doctor",
+    "ratio": 1200,
+    "category": "Healthcare"
+  },
+  {
+    "id": "pharmacist",
+    "name": "Pharmacist",
+    "ratio": 3000,
+    "category": "Healthcare"
+  },
+  {
+    "id": "teacher",
+    "name": "Teacher",
+    "ratio": 100,
+    "category": "Education",
+    "note": "Averaged across all school levels"
+  },
+  {
+    "id": "baker",
+    "name": "Baker",
+    "ratio": 1500,
+    "category": "Food"
+  },
+  {
+    "id": "butcher",
+    "name": "Butcher",
+    "ratio": 2000,
+    "category": "Food"
+  },
+  {
+    "id": "electrician",
+    "name": "Electrician",
+    "ratio": 1800,
+    "category": "Services"
+  },
+  {
+    "id": "plumber",
+    "name": "Plumber",
+    "ratio": 2000,
+    "category": "Services"
+  },
+  {
+    "id": "barber",
+    "name": "Barber",
+    "ratio": 1000,
+    "category": "Services"
+  }
+]
