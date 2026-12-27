@@ -231,6 +231,15 @@
     border-radius: 10px; padding: 10px 14px; margin: 8px 0; color: #f8fafc;
   }
   .verse strong { color: var(--cyan); font-family: "Cairo", sans-serif; font-size: 13px; }
+  .m-ctx { background: rgba(56,189,248,0.08); border: 1px solid var(--line-cyan); border-radius: 12px; padding: 12px 15px; margin: 12px 0; font-size: 13px; color: #dbeafe; line-height: 1.7; }
+  .m-ctx b { color: var(--cyan); }
+  .m-caveat { background: rgba(240,207,110,0.07); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; margin: 12px 0; font-size: 12.4px; color: #fef3c7; line-height: 1.7; }
+  .m-tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+  .m-tbl th, .m-tbl td { border: 1px solid rgba(255,255,255,0.1); padding: 7px 10px; text-align: right; }
+  .m-tbl th { background: rgba(240,207,110,0.12); color: var(--gold); }
+  .m-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .m-nav button { flex: 1; background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 12px; font-family: inherit; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  .m-nav button:hover { background: rgba(240,207,110,0.16); border-color: var(--line); color: var(--gold); }
   footer { text-align: center; padding: 28px 16px; border-top: 1px solid rgba(255,255,255,0.06); color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
@@ -391,8 +400,15 @@
     <h3 id="mTitle"></h3>
     <div id="mMetric" class="metric"></div>
     <p id="mCap" class="m-cap"></p>
+    <div id="mContext"></div>
+    <div id="mData"></div>
     <div id="mVerses"></div>
+    <div id="mCaveat"></div>
     <div id="mEv" class="ev"></div>
+    <div class="m-nav">
+      <button id="mPrev" type="button">→ البطاقة السابقة</button>
+      <button id="mNext" type="button">البطاقة التالية ←</button>
+    </div>
   </div>
 </div>
 
@@ -416,16 +432,63 @@ function extractVerses(obj, depth=0, out=[]) {
   }
   return out;
 }
+function buildDataHtml(d) {
+  if (!d || typeof d !== 'object') return '';
+  let html = '';
+  const rows = [];
+  if (Array.isArray(d.books)) {
+    html += '<table class="m-tbl"><thead><tr><th>الكتاب</th><th>العيّنة</th><th>التطابق مع القرآن</th></tr></thead><tbody>' +
+      d.books.map(b => `<tr><td>${esc(b.label_ar||'')}</td><td>${esc(b.sample_n||'')}</td><td><b>${esc(b.alignment_vs_quran_pct||'')}%</b></td></tr>`).join('') +
+      '</tbody></table>';
+  }
+  if (d.category_counts && typeof d.category_counts === 'object') {
+    const names = d.categories_ar || {};
+    html += '<table class="m-tbl"><thead><tr><th>الفئة</th><th>العدد</th></tr></thead><tbody>' +
+      Object.entries(d.category_counts).map(([k,v]) => `<tr><td>${esc(names[k]||k)}</td><td><b>${esc(v)}</b></td></tr>`).join('') +
+      '</tbody></table>';
+  }
+  if (d.summary && typeof d.summary === 'object') {
+    Object.entries(d.summary).forEach(([k,v]) => { if (typeof v !== 'object') rows.push([k, v]); });
+  }
+  if (d.alignment_summary && typeof d.alignment_summary === 'object') {
+    Object.entries(d.alignment_summary).forEach(([k,v]) => rows.push([k, v + '%']));
+  }
+  if (rows.length) {
+    html += '<table class="m-tbl"><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>' +
+      rows.slice(0, 12).map(([k,v]) => `<tr><td>${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join('') +
+      '</tbody></table>';
+  }
+  return html;
+}
 function openModal(cardId) {
-  const p = ALL_POSTS.find(x => x.card_id === cardId);
-  if (!p) return;
+  const idx = ALL_POSTS.findIndex(x => x.card_id === cardId);
+  if (idx === -1) return;
+  const p = ALL_POSTS[idx];
   document.getElementById('mMeta').textContent = `بطاقة #${p.card_id} • الموسم ${p.season_id} • ${p.badge_ar||''}`;
   document.getElementById('mTitle').textContent = p.hook_ar || '';
   document.getElementById('mMetric').textContent = p.hero_metric_ar || '';
   document.getElementById('mCap').textContent = (p.caption_ar || '').split('\n\n')[0];
+  const ctxParts = [];
+  if (p.season_ar) ctxParts.push(`<div><b>السياق / الموسم:</b> ${esc(p.season_ar)}</div>`);
+  if (p.hook_en) ctxParts.push(`<div style="color:#94a3b8;font-size:12px;margin-top:4px;" dir="ltr">${esc(p.hook_en)}</div>`);
+  document.getElementById('mContext').innerHTML = ctxParts.length ? `<div class="m-ctx">${ctxParts.join('')}</div>` : '';
+  document.getElementById('mData').innerHTML = buildDataHtml(p.details);
   const vs = extractVerses(p.details);
-  document.getElementById('mVerses').innerHTML = vs.map(v => `<div class="verse">${v.ref?`<strong>${esc(v.ref)}:</strong> `:''}${esc(v.text)}</div>`).join('');
-  document.getElementById('mEv').textContent = `المرجع: ${p.evidence_ref || ''}`;
+  document.getElementById('mVerses').innerHTML = vs.length
+    ? `<div style="font-size:12.5px;color:var(--gold);font-weight:700;margin-top:12px;">📜 النصوص والأدلة الحرفية (${vs.length})</div>` +
+      vs.map(v => `<div class="verse">${v.ref?`<strong>${esc(v.ref)}:</strong> `:''}${esc(v.text)}</div>`).join('')
+    : '';
+  const cav = (p.details && (p.details.caveat_ar || p.details.note_ar || p.details.method)) || '';
+  document.getElementById('mCaveat').innerHTML = cav ? `<div class="m-caveat"><b>💡 ملاحظة توضيحية:</b> ${esc(cav)}</div>` : '';
+  const evParts = [p.evidence_ref || ''];
+  if (p.hashtags_ar && p.hashtags_ar.length) evParts.push(p.hashtags_ar.slice(0,4).join(' '));
+  document.getElementById('mEv').textContent = `المرجع: ${evParts.filter(Boolean).join(' • ')}`;
+  const prevBtn = document.getElementById('mPrev');
+  const nextBtn = document.getElementById('mNext');
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx >= ALL_POSTS.length - 1;
+  prevBtn.onclick = () => { if (idx > 0) openModal(ALL_POSTS[idx - 1].card_id); };
+  nextBtn.onclick = () => { if (idx < ALL_POSTS.length - 1) openModal(ALL_POSTS[idx + 1].card_id); };
   document.getElementById('modalBg').classList.add('open');
 }
 function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
