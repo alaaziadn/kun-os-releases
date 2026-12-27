@@ -3,101 +3,391 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>فُلك Q — بوابة الويب والمراجع والبطاقات (404 بطاقة • 46 موسماً)</title>
+<title>فُلك Q — المكتبة الرقمية والمختبر المقارن</title>
 <link rel="icon" type="image/png" href="icon.png"/>
+<meta property="og:title" content="فُلك Q — المختبر القرآني واللغوي المقارن"/>
+<meta property="og:description" content="404 بطاقة بحثية • 46 موسماً • ثلاثية كتب PDF • 11 مستكشفاً تفاعلياً"/>
 <meta property="og:image" content="https://alaaziadn.github.io/kun-os-releases/web/fulk_q/icon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
 <style>
-  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --accent:#0ea5e9; --gold:#f0cf6e; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-  header { padding:28px 20px; background:linear-gradient(135deg,#0f172a,#1e293b); border-bottom:1px solid var(--border); text-align:center; }
-  header h1 { margin:0 0 8px; font-size:clamp(22px,4vw,32px); color:var(--gold); }
-  header p { margin:0 auto; max-width:780px; color:var(--muted); font-size:14px; }
-  main { max-width:1180px; margin:0 auto; padding:22px 16px 48px; }
-  h2 { font-size:18px; margin:24px 0 12px; color:#e2e8f0; border-right:4px solid var(--accent); padding-right:10px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
-  .tile { display:block; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; transition:border-color .15s, transform .15s; }
-  .tile:hover { border-color:var(--accent); transform:translateY(-2px); }
-  .tile .t { font-weight:700; font-size:14.5px; margin-bottom:4px; }
-  .tile .d { font-size:12.5px; color:var(--muted); }
-  .controls { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 16px; }
-  input, select { background:#0f172a; color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:13.5px; font-family:inherit; }
-  input { flex:1; min-width:220px; }
-  .cgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:12px; }
-  .ccard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
-  .chead { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px; color:var(--muted); margin-bottom:6px; }
-  .badge { color:#0b1120; background:var(--gold); padding:2px 8px; border-radius:999px; font-weight:700; font-size:11px; }
-  .ccard h3 { margin:4px 0 6px; font-size:14.5px; color:#f8fafc; }
-  .metric { font-size:13px; font-weight:700; color:var(--accent); margin-bottom:6px; }
-  .cap { font-size:12.5px; color:#cbd5e1; margin:0; }
-  .ev { margin-top:8px; font-size:11px; color:var(--muted); border-top:1px solid var(--border); padding-top:6px; }
-  .back { display:inline-block; margin-top:12px; color:var(--accent); text-decoration:none; font-size:13px; }
+  :root {
+    --bg: #040712;
+    --bg2: #0a1024;
+    --surface: rgba(13, 21, 44, 0.72);
+    --surface-solid: #0f1936;
+    --line: rgba(240, 207, 110, 0.16);
+    --line-cyan: rgba(56, 189, 248, 0.22);
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --gold: #f0cf6e;
+    --gold-deep: #c79c3a;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 520px at 50% -80px, rgba(20, 184, 166, 0.22), transparent 65%),
+      radial-gradient(700px 420px at 85% 20%, rgba(240, 207, 110, 0.11), transparent 65%),
+      radial-gradient(640px 400px at 10% 45%, rgba(56, 189, 248, 0.10), transparent 65%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 48%, var(--bg) 100%);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  /* Sticky nav */
+  nav.topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(18px) saturate(140%);
+    background: rgba(5, 9, 22, 0.78);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 10px 20px;
+  }
+  .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 16px; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 18px rgba(240,207,110,0.35); }
+  .nav-links { display: flex; gap: 8px; margin-right: auto; flex-wrap: wrap; }
+  .nav-links a {
+    color: #cbd5e1; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
+    transition: all .18s ease;
+  }
+  .nav-links a:hover { color: var(--gold); border-color: var(--line); background: rgba(240,207,110,0.07); }
+
+  /* Hero */
+  .hero {
+    max-width: 1240px; margin: 0 auto; padding: 54px 20px 30px;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+  }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; text-align: center; padding-top: 32px; } }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: var(--gold); background: rgba(240, 207, 110, 0.09); border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 4.4vw, 48px);
+    font-weight: 800; line-height: 1.25;
+    background: linear-gradient(125deg, #fff6d6 0%, #f0cf6e 42%, #38bdf8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin: 0 0 24px; color: #cbd5e1; font-size: 15.5px; max-width: 600px; }
+  @media (max-width: 860px) { .hero p { margin-inline: auto; } }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 860px) { .hero-cta { justify-content: center; } }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .btn-gold {
+    color: #0b1120;
+    background: linear-gradient(135deg, #fae295, #d4a63a);
+    box-shadow: 0 10px 30px rgba(240,207,110,0.28);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(240,207,110,0.40); }
+  .btn-ghost {
+    color: var(--ink); border: 1px solid var(--line-cyan);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .btn-ghost:hover { transform: translateY(-2px); background: rgba(56, 189, 248, 0.16); }
+  .emblem-wrap { display: flex; justify-content: center; }
+  .emblem-card {
+    position: relative; width: min(330px, 78vw); aspect-ratio: 1;
+    border-radius: 36px; overflow: hidden;
+    border: 1px solid rgba(240,207,110,0.35);
+    box-shadow: 0 28px 90px rgba(0,0,0,0.72), 0 0 80px rgba(16,185,129,0.20), 0 0 40px rgba(240,207,110,0.16);
+    animation: float 6s ease-in-out infinite;
+  }
+  .emblem-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* Stats strip */
+  .stats {
+    max-width: 1240px; margin: 14px auto 0; padding: 0 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 16px; text-align: center;
+    backdrop-filter: blur(12px);
+  }
+  .stat .num { font-size: 26px; font-weight: 800; color: var(--gold); line-height: 1.2; }
+  .stat .lbl { font-size: 12px; color: var(--muted); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 64px; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 38px 0 18px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .sec-head h2 span { color: var(--gold); }
+  .sec-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* Luxury Book Cards */
+  .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 18px; }
+  .book {
+    position: relative; display: flex; flex-direction: column;
+    border-radius: 18px; padding: 22px 20px 18px;
+    background: linear-gradient(160deg, rgba(22,34,68,0.92), rgba(9,14,30,0.95));
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    overflow: hidden; transition: transform .2s ease, border-color .2s ease;
+  }
+  .book::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+  }
+  .book:hover { transform: translateY(-5px); border-color: rgba(240,207,110,0.52); }
+  .book .tag { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: var(--cyan); background: rgba(56,189,248,0.12); border: 1px solid var(--line-cyan); margin-bottom: 12px; }
+  .book h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #fff; line-height: 1.4; }
+  .book p { margin: 0 0 18px; font-size: 13px; color: #b6c2d6; flex: 1; }
+  .book-actions { display: flex; gap: 8px; }
+  .book-actions a {
+    flex: 1; text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 700;
+    padding: 9px 10px; border-radius: 10px; transition: opacity .15s, transform .15s;
+  }
+  .book-actions a:hover { opacity: .92; transform: translateY(-1px); }
+  .a-html { color: #0b1120; background: linear-gradient(135deg, #f8df8c, #d4a63a); }
+  .a-pdf { color: #e2e8f0; background: rgba(56,189,248,0.14); border: 1px solid var(--line-cyan); }
+
+  /* Explorers Grid */
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
+  .exp {
+    text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 16px;
+    transition: all .18s ease;
+  }
+  .exp:hover { border-color: var(--cyan); background: rgba(16, 28, 58, 0.92); transform: translateY(-3px); }
+  .exp .t { font-weight: 700; font-size: 14px; margin-bottom: 4px; color: #f8fafc; }
+  .exp .d { font-size: 12px; color: var(--muted); }
+
+  /* Cards browser */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 12px;
+  }
+  .controls input, .controls select {
+    background: #070d1f; color: var(--ink); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-family: inherit;
+    outline: none;
+  }
+  .controls input:focus, .controls select:focus { border-color: var(--gold); }
+  .controls input { flex: 1; min-width: 240px; }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .ccard {
+    background: linear-gradient(165deg, rgba(16,25,52,0.92), rgba(8,12,26,0.95));
+    border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 16px;
+    cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s;
+  }
+  .ccard:hover { transform: translateY(-3px); border-color: rgba(240,207,110,0.45); box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
+  .chead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .badge { color: #0b1120; padding: 2px 10px; border-radius: 999px; font-weight: 800; font-size: 11px; }
+  .ccard h3 { margin: 2px 0 8px; font-size: 15px; color: #fff; line-height: 1.45; }
+  .metric { display: inline-block; font-size: 12.5px; font-weight: 800; color: var(--gold); background: rgba(240,207,110,0.09); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; margin-bottom: 8px; }
+  .cap { font-size: 12.5px; color: #cbd5e1; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ev { margin-top: 10px; font-size: 11px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 7px; }
+  .load-more { display: block; margin: 22px auto 0; padding: 11px 28px; border-radius: 12px; border: 1px solid var(--line); background: rgba(240,207,110,0.1); color: var(--gold); font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .load-more:hover { background: rgba(240,207,110,0.18); }
+
+  /* Reading Modal */
+  .modal-bg { position: fixed; inset: 0; background: rgba(2,5,12,0.82); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 90; }
+  .modal-bg.open { display: flex; }
+  .modal {
+    max-width: 780px; width: 100%; max-height: 86vh; overflow-y: auto;
+    background: linear-gradient(165deg, #101a38, #090e20);
+    border: 1px solid rgba(240,207,110,0.35); border-radius: 20px; padding: 26px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.8);
+  }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .close-btn { background: rgba(255,255,255,0.08); color: #fff; border: none; border-radius: 10px; padding: 6px 12px; cursor: pointer; font-family: inherit; font-weight: 700; }
+  .modal h3 { margin: 6px 0 10px; font-size: 20px; color: #fff; }
+  .modal .m-cap { font-size: 14.5px; color: #e2e8f0; margin: 10px 0 14px; }
+  .verse {
+    font-family: "Amiri", "Noto Naskh Arabic", serif; font-size: 17px; line-height: 1.9;
+    background: rgba(5,10,24,0.85); border-right: 3px solid var(--gold);
+    border-radius: 10px; padding: 10px 14px; margin: 8px 0; color: #f8fafc;
+  }
+  .verse strong { color: var(--cyan); font-family: "Cairo", sans-serif; font-size: 13px; }
+  footer { text-align: center; padding: 28px 16px; border-top: 1px solid rgba(255,255,255,0.06); color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
 <body>
-<header>
-  <h1>🛸 فُلك Q — المختبر القرآني واللغوي المقارن</h1>
-  <p>بوابة الويب الكاملة أوفلاين: 404 بطاقة بحثية • 46 موسماً • ثلاثية الكتب المطبوعة (PDF) • 11 مستكشفاً تفاعلياً.</p>
-  <a class="back" href="../../">← العودة إلى بوابة كُـن OS للنسخ</a>
-</header>
+<nav class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="#"><img src="icon.png" alt="Fulk Q"/><span>فُلك Q • المكتبة الرقمية</span></a>
+    <div class="nav-links">
+      <a href="#books">الكتب والأطالس</a>
+      <a href="#explorers">المستكشفات</a>
+      <a href="#browser">البطاقات (404)</a>
+      <a href="../../">← بوابة كُـن OS</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="pill">✦ الإصدار الذهبي الموحّد • 100% أوفلاين</div>
+    <h1>فُلك Q — المختبر القرآني واللغوي المقارن</h1>
+    <p>منظومة بحثية عربية متكاملة تجمع النص القرآني، العهد القديم، الأناجيل والأبوكريفا، الديداكي، التفاسير الستة، القراءات الأربع، الحديث، وحِكم الشرق — في واجهة رقمية فاخرة وكتب مرجعية جاهزة للقراءة والطباعة.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="https://github.com/alaaziadn/kun-os-releases/releases/download/fulk-q-v0.6.0/fulk_q.apk">⬇️ تحميل تطبيق Android (APK مشوّش)</a>
+      <a class="btn btn-ghost" href="#books">📚 تصفّح الكتب والأطالس</a>
+    </div>
+  </div>
+  <div class="emblem-wrap">
+    <div class="emblem-card"><img src="icon.png" alt="Fulk Q Emblem"/></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="num">404</div><div class="lbl">بطاقة بحثية موثّقة</div></div>
+  <div class="stat"><div class="num">46</div><div class="lbl">موسماً بحثياً متكاملاً</div></div>
+  <div class="stat"><div class="num">3</div><div class="lbl">كتب وأطالس PDF مطبوعة</div></div>
+  <div class="stat"><div class="num">11</div><div class="lbl">مستكشفاً تفاعلياً أوفلاين</div></div>
+  <div class="stat"><div class="num">6,236</div><div class="lbl">آية قرآنية مفهرسة</div></div>
+</section>
+
 <main>
-  <h2>1. الكتب والأطالس المرجعية (HTML &amp; PDF)</h2>
-  <div class="grid">
-    <a class="tile" href="reports/CHRIST_PURE_WORDS_UNIFIED.html"><div class="t">كلمات المسيح الخالصة (599 قولاً)</div><div class="d">الأناجيل الأربعة + الأبوكريفا + عيسى في القرآن (HTML)</div></a>
-    <a class="tile" href="reports/CHRIST_PURE_WORDS_UNIFIED.pdf"><div class="t">كلمات المسيح الخالصة (PDF)</div><div class="d">36 صفحة A4 جاهزة للطباعة والقراءة</div></a>
-    <a class="tile" href="reports/FULK_Q_COMPARATIVE_ATLAS_S26_S33.html"><div class="t">الأطلس المقارن (المواسم 26–33)</div><div class="d">الأناجيل، العهد القديم، النبوءات، والأنبياء (HTML)</div></a>
-    <a class="tile" href="reports/FULK_Q_COMPARATIVE_ATLAS_S26_S33.pdf"><div class="t">الأطلس المقارن 26–33 (PDF)</div><div class="d">نسخة مطبوعة A4</div></a>
-    <a class="tile" href="reports/FULK_Q_COMPARATIVE_ATLAS_S34_S46.html"><div class="t">الأطلس المقارن (المواسم 34–46)</div><div class="d">84 بطاقة: التباينات، الأنبياء، الديداكي، القراءات، الحديث</div></a>
-    <a class="tile" href="reports/FULK_Q_COMPARATIVE_ATLAS_S34_S46.pdf"><div class="t">الأطلس المقارن 34–46 (PDF)</div><div class="d">نسخة مطبوعة A4 (محدّثة بالمعيار v2)</div></a>
-    <a class="tile" href="reports/FULK_Q_MASTER_BOOK.html"><div class="t">الكتاب المرجعي الرئيسي (Fulk Q)</div><div class="d">التجميع الكامل لمنظومة فُلك Q</div></a>
+  <div class="sec-head" id="books">
+    <div><h2><span>01</span> الكتب والأطالس المرجعية</h2><p>إصدارات HTML تفاعلية ونسخ PDF مصمّمة للطباعة والقراءة الهادئة.</p></div>
+  </div>
+  <div class="books-grid">
+    <div class="book">
+      <span class="tag">599 قولاً • 36 صفحة A4</span>
+      <h3>كلمات المسيح الخالصة</h3>
+      <p>الأناجيل الأربعة والأبوكريفا وعيسى في القرآن — نصوص حرفية مجرّدة تماماً من تفاسير وتعليقات الكتّاب.</p>
+      <div class="book-actions"><a class="a-html" href="reports/CHRIST_PURE_WORDS_UNIFIED.html">📖 قراءة HTML</a><a class="a-pdf" href="reports/CHRIST_PURE_WORDS_UNIFIED.pdf">📄 PDF</a></div>
+    </div>
+    <div class="book">
+      <span class="tag">المواسم 26–33</span>
+      <h3>الأطلس المقارن — الجزء الأول</h3>
+      <p>توافقات وتناقضات الأناجيل والأبوكريفا، العهد القديم، النبوءات، ومقارنة أنبياء العهد القديم الـ 17 بالقرآن.</p>
+      <div class="book-actions"><a class="a-html" href="reports/FULK_Q_COMPARATIVE_ATLAS_S26_S33.html">📖 قراءة HTML</a><a class="a-pdf" href="reports/FULK_Q_COMPARATIVE_ATLAS_S26_S33.pdf">📄 PDF</a></div>
+    </div>
+    <div class="book">
+      <span class="tag">المواسم 34–46 • 84 بطاقة</span>
+      <h3>الأطلس المقارن — الجزء الثاني</h3>
+      <p>تباينات العهد القديم، أقوال 13 نبياً، الآفاق الخمسة، النبوءات، الديداكي، القراءات الأربع، والمعيار الموحّد v2 للحديث.</p>
+      <div class="book-actions"><a class="a-html" href="reports/FULK_Q_COMPARATIVE_ATLAS_S34_S46.html">📖 قراءة HTML</a><a class="a-pdf" href="reports/FULK_Q_COMPARATIVE_ATLAS_S34_S46.pdf">📄 PDF</a></div>
+    </div>
+    <div class="book">
+      <span class="tag">النسخة الجامعة</span>
+      <h3>الكتاب المرجعي الرئيسي (Fulk Q)</h3>
+      <p>التجميع المرجعي الكامل لمنظومة فُلك Q الصوتية واللغوية والإحصائية والضوابط العلمية.</p>
+      <div class="book-actions"><a class="a-html" href="reports/FULK_Q_MASTER_BOOK.html">📖 فتح الكتاب</a></div>
+    </div>
   </div>
 
-  <h2>2. المستكشفات التفاعلية (11)</h2>
-  <div class="grid">
-    <a class="tile" href="reports/verse_gematria_explorer.html"><div class="t">مستكشف الجُمّل للآيات (6,236)</div><div class="d">بحث وتحليل رقمي وإنتروبي كامل</div></a>
-    <a class="tile" href="reports/surahs_114_gematria_explorer.html"><div class="t">أطلس الـ 114 سورة</div><div class="d">بصمة السور ومقارنات الطول والإنتروبيا</div></a>
-    <a class="tile" href="reports/stories_gematria_explorer.html"><div class="t">مستكشف القصص القرآنية (25)</div><div class="d">مسار القصص والإحصاءات الحرفية</div></a>
-    <a class="tile" href="reports/convergence_divergence_15x15_explorer.html"><div class="t">خريطة التقارب والتنافر (15×15)</div><div class="d">مقارنة 15 كتاباً مقدساً وحكمياً</div></a>
-    <a class="tile" href="reports/cosmos_nature_explorer.html"><div class="t">أطلس الكون والمعادن والألوان</div><div class="d">تحليل دلالي وصوتي لعناصر الطبيعة</div></a>
-    <a class="tile" href="reports/emotional_compass_and_realms_explorer.html"><div class="t">البوصلة العاطفية والعوالم والقَسَم</div><div class="d">خرائط الشعور والأقسام القرآنية</div></a>
-    <a class="tile" href="reports/meta_structure_explorer.html"><div class="t">الخريطة الخوارزمية (PCA)</div><div class="d">تجمّع السور هندسياً دون وسوم</div></a>
-    <a class="tile" href="reports/divine_vocatives_explorer.html"><div class="t">أطلس النداءات الإلهية (165)</div><div class="d">تصنيف وتحليل النداءات القرآنية</div></a>
-    <a class="tile" href="reports/questions_and_parables_explorer.html"><div class="t">الأسئلة الإلهية والأمثال</div><div class="d">أنماط الاستفهام والمثل في القرآن</div></a>
-    <a class="tile" href="reports/four_virgin_layers_explorer.html"><div class="t">الفواتح والسجدات والمتفرد</div><div class="d">طبقات النظم والإيقاع الصوتي</div></a>
-    <a class="tile" href="reports/cusum_and_modern_explorer.html"><div class="t">أطلس CUSUM والمسبّحات وماركوف</div><div class="d">نقاط التحوّل الأسلوبي وضغط zlib</div></a>
+  <div class="sec-head" id="explorers">
+    <div><h2><span>02</span> المستكشفات التفاعلية (11)</h2><p>لوحات بصرية وخرائط إحصائية تعمل محلياً في المتصفح دون اتصال.</p></div>
+  </div>
+  <div class="exp-grid">
+    <a class="exp" href="reports/verse_gematria_explorer.html"><div class="t">مستكشف الجُمّل للآيات (6,236)</div><div class="d">بحث وتحليل رقمي وإنتروبي كامل</div></a>
+    <a class="exp" href="reports/surahs_114_gematria_explorer.html"><div class="t">أطلس الـ 114 سورة</div><div class="d">بصمة السور ومقارنات الطول</div></a>
+    <a class="exp" href="reports/stories_gematria_explorer.html"><div class="t">مستكشف القصص القرآنية (25)</div><div class="d">مسار القصص والإحصاءات الحرفية</div></a>
+    <a class="exp" href="reports/convergence_divergence_15x15_explorer.html"><div class="t">خريطة التقارب والتنافر (15×15)</div><div class="d">مقارنة 15 كتاباً مقدساً وحكمياً</div></a>
+    <a class="exp" href="reports/cosmos_nature_explorer.html"><div class="t">أطلس الكون والمعادن والألوان</div><div class="d">تحليل دلالي وصوتي لعناصر الطبيعة</div></a>
+    <a class="exp" href="reports/emotional_compass_and_realms_explorer.html"><div class="t">البوصلة العاطفية والعوالم</div><div class="d">خرائط الشعور والأقسام القرآنية</div></a>
+    <a class="exp" href="reports/meta_structure_explorer.html"><div class="t">الخريطة الخوارزمية (PCA)</div><div class="d">تجمّع السور هندسياً دون وسوم</div></a>
+    <a class="exp" href="reports/divine_vocatives_explorer.html"><div class="t">أطلس النداءات الإلهية (165)</div><div class="d">تصنيف وتحليل النداءات القرآنية</div></a>
+    <a class="exp" href="reports/questions_and_parables_explorer.html"><div class="t">الأسئلة الإلهية والأمثال</div><div class="d">أنماط الاستفهام والمثل في القرآن</div></a>
+    <a class="exp" href="reports/four_virgin_layers_explorer.html"><div class="t">الفواتح والسجدات والمتفرد</div><div class="d">طبقات النظم والإيقاع الصوتي</div></a>
+    <a class="exp" href="reports/cusum_and_modern_explorer.html"><div class="t">أطلس CUSUM وماركوف</div><div class="d">نقاط التحوّل الأسلوبي وضغط zlib</div></a>
   </div>
 
-  <h2>3. متصفّح البطاقات البحثية (404 بطاقة • 46 موسماً)</h2>
+  <div class="sec-head" id="browser">
+    <div><h2><span>03</span> متصفّح البطاقات البحثية (404)</h2><p>انقر على أي بطاقة لفتح نافذة القراءة الكاملة وعرض النصوص الحرفية الموثّقة.</p></div>
+  </div>
   <div class="controls">
-    <input id="q" type="search" placeholder="ابحث في البطاقات (مثال: هارون، الديداكي، النبوءات، صور، القراءات)..."/>
+    <input id="q" type="search" placeholder="ابحث في 404 بطاقة (مثال: هارون، الديداكي، النبوءات، صور، القراءات، الحديث)..."/>
     <select id="season"><option value="">كل المواسم (46)</option></select>
   </div>
-  <div id="count" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">جاري تحميل الحزمة...</div>
+  <div id="count" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">جاري تحميل الحزمة...</div>
   <div id="cards" class="cgrid"></div>
+  <button id="moreBtn" class="load-more" style="display:none;">عرض المزيد من البطاقات</button>
 </main>
+
+<div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-top">
+      <span id="mMeta" style="font-size:12px;color:var(--gold);font-weight:700;"></span>
+      <button class="close-btn" onclick="closeModal()">✕ إغلاق</button>
+    </div>
+    <h3 id="mTitle"></h3>
+    <div id="mMetric" class="metric"></div>
+    <p id="mCap" class="m-cap"></p>
+    <div id="mVerses"></div>
+    <div id="mEv" class="ev"></div>
+  </div>
+</div>
+
+<footer>فُلك Q — منظومة بحث وتحليل لغوي ومقارن أوفلاين • جزء من منظومة كُـن OS</footer>
+
 <script>
-let ALL_POSTS = [];
-function render() {
+let ALL_POSTS = [], FILTERED = [], SHOWN = 24;
+const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function extractVerses(obj, depth=0, out=[]) {
+  if (!obj || depth > 3 || out.length >= 10) return out;
+  if (Array.isArray(obj)) { obj.forEach(x => extractVerses(x, depth+1, out)); return out; }
+  if (typeof obj === 'object') {
+    if (obj.text && typeof obj.text === 'string') {
+      out.push({ref: obj.ref || obj.ref_ar || obj.tafsir || '', text: obj.text});
+      return out;
+    }
+    for (const [k,v] of Object.entries(obj)) {
+      if (['milestone','summary','quran_baseline','category_counts'].includes(k)) continue;
+      if (v && typeof v === 'object') extractVerses(v, depth+1, out);
+    }
+  }
+  return out;
+}
+function openModal(cardId) {
+  const p = ALL_POSTS.find(x => x.card_id === cardId);
+  if (!p) return;
+  document.getElementById('mMeta').textContent = `بطاقة #${p.card_id} • الموسم ${p.season_id} • ${p.badge_ar||''}`;
+  document.getElementById('mTitle').textContent = p.hook_ar || '';
+  document.getElementById('mMetric').textContent = p.hero_metric_ar || '';
+  document.getElementById('mCap').textContent = (p.caption_ar || '').split('\n\n')[0];
+  const vs = extractVerses(p.details);
+  document.getElementById('mVerses').innerHTML = vs.map(v => `<div class="verse">${v.ref?`<strong>${esc(v.ref)}:</strong> `:''}${esc(v.text)}</div>`).join('');
+  document.getElementById('mEv').textContent = `المرجع: ${p.evidence_ref || ''}`;
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function render(reset=true) {
+  if (reset) SHOWN = 24;
   const q = document.getElementById('q').value.trim().toLowerCase();
   const s = document.getElementById('season').value;
-  const filtered = ALL_POSTS.filter(p => {
+  FILTERED = ALL_POSTS.filter(p => {
     if (s && String(p.season_id) !== s) return false;
     if (!q) return true;
-    const hay = `${p.card_id} ${p.hook_ar||''} ${p.caption_ar||''} ${p.hero_metric_ar||''} ${p.season_ar||''} ${p.evidence_ref||''}`.toLowerCase();
-    return hay.includes(q);
+    return `${p.card_id} ${p.hook_ar||''} ${p.caption_ar||''} ${p.hero_metric_ar||''} ${p.season_ar||''} ${p.evidence_ref||''}`.toLowerCase().includes(q);
   });
-  document.getElementById('count').textContent = `عرض ${filtered.length} من أصل ${ALL_POSTS.length} بطاقة`;
-  const box = document.getElementById('cards');
-  box.innerHTML = filtered.slice(0, 60).map(p => `
-    <article class="ccard">
-      <div class="chead"><span>#${p.card_id} • الموسم ${p.season_id}</span><span class="badge">${p.badge_ar||''}</span></div>
-      <h3>${p.hook_ar||''}</h3>
-      <div class="metric">${p.hero_metric_ar||''}</div>
-      <p class="cap">${(p.caption_ar||'').split('\n\n')[0]}</p>
-      <div class="ev">${p.evidence_ref||''}</div>
+  document.getElementById('count').textContent = `عرض ${Math.min(SHOWN, FILTERED.length)} من أصل ${FILTERED.length} بطاقة مطابقة`;
+  document.getElementById('cards').innerHTML = FILTERED.slice(0, SHOWN).map(p => `
+    <article class="ccard" onclick="openModal(${p.card_id})">
+      <div class="chead"><span>#${p.card_id} • الموسم ${p.season_id}</span><span class="badge" style="background:${esc(p.accent_hex||'#f0cf6e')}">${esc(p.badge_ar||'')}</span></div>
+      <h3>${esc(p.hook_ar||'')}</h3>
+      <div class="metric">${esc(p.hero_metric_ar||'')}</div>
+      <p class="cap">${esc((p.caption_ar||'').split('\n\n')[0])}</p>
+      <div class="ev">${esc(p.evidence_ref||'')}</div>
     </article>
-  `).join('') + (filtered.length > 60 ? `<div style="color:var(--muted);font-size:12.5px;padding:10px;">استخدم البحث أو تصفية الموسم لعرض بقية البطاقات (${filtered.length - 60} بطاقة إضافية).</div>` : '');
+  `).join('');
+  document.getElementById('moreBtn').style.display = FILTERED.length > SHOWN ? 'block' : 'none';
 }
+document.getElementById('moreBtn').addEventListener('click', () => { SHOWN += 24; render(false); });
+document.getElementById('q').addEventListener('input', () => render(true));
+document.getElementById('season').addEventListener('change', () => render(true));
+
 fetch('reports/fulk_publish_pack_404.json')
   .then(r => r.json())
   .then(data => {
@@ -109,11 +399,9 @@ fetch('reports/fulk_publish_pack_404.json')
       opt.textContent = `الموسم ${s.season_id}: ${s.title_ar}`;
       sel.appendChild(opt);
     });
-    render();
+    render(true);
   })
   .catch(() => { document.getElementById('count').textContent = 'تعذّر تحميل fulk_publish_pack_404.json.'; });
-document.getElementById('q').addEventListener('input', render);
-document.getElementById('season').addEventListener('change', render);
 </script>
 </body>
 </html>
