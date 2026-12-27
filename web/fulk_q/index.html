@@ -123,6 +123,22 @@
   .stat .lbl { font-size: 12px; color: var(--muted); }
 
   main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 64px; }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .guide-card {
+    background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+    border-right: 3px solid var(--gold); border-radius: 14px; padding: 16px 18px;
+  }
+  .guide-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--gold); }
+  .guide-card p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.75; }
+  .book ul { margin: 0 0 16px; padding-right: 18px; color: #cbd5e1; font-size: 12.6px; line-height: 1.75; }
+  .book ul li { margin-bottom: 5px; }
+  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .gloss {
+    background: rgba(12, 20, 42, 0.72); border: 1px solid rgba(56,189,248,0.18);
+    border-radius: 12px; padding: 13px 15px;
+  }
+  .gloss b { display: block; color: var(--cyan); font-size: 13.5px; margin-bottom: 3px; }
+  .gloss span { font-size: 12.4px; color: #cbd5e1; line-height: 1.65; }
   .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 38px 0 18px; flex-wrap: wrap; }
   .sec-head h2 { margin: 0; font-size: 22px; font-weight: 800; color: #f8fafc; }
   .sec-head h2 span { color: var(--gold); }
@@ -255,34 +271,86 @@
 </section>
 
 <main>
+  <div class="sec-head" id="about">
+    <div><h2><span>00</span> ما هذا المشروع؟ ولماذا يهمّك؟</h2><p>شرح مبسّط لأي قارئ — لا تحتاج إلى خلفية علمية أو دينية متخصصة.</p></div>
+  </div>
+  <div class="guide-grid">
+    <div class="guide-card">
+      <h3>فكرة المشروع في سطرين</h3>
+      <p>جمعنا نصوص <b>القرآن الكريم</b> و<b>العهد القديم</b> و<b>الأناجيل</b> و<b>مخطوطات الأبوكريفا</b> و<b>الحديث النبوي</b> و<b>كتب الحكمة القديمة</b> على جهاز واحد، ثم قارنّاها برمجياً لنضع النصوص الحرفية جنباً إلى جنب أمام القارئ دون تحيّز أو تلخيص مخلّ.</p>
+    </div>
+    <div class="guide-card">
+      <h3>كيف نتحقّق من الأمانة العلمية؟</h3>
+      <p>كل آية أو فقرة معروضة هنا مستخرجة حرفياً من مصدرها الأصلي، ولا نخلط تعليقاتنا داخل النص المقدّس. وعندما توجد نسبة إحصائية أو تقدير عددي نذكر طريقته وحدوده بصراحة.</p>
+    </div>
+    <div class="guide-card">
+      <h3>من أين أبدأ القراءة في دقيقة؟</h3>
+      <p>① اختر أحد الكتب الأربعة بالأسفل للغوص في القصص والمقارنات. ② أو افتح <b>متصفّح البطاقات (404)</b> وابحث عن أي نبي أو موضوع. ③ أو استخدم <b>المستكشفات الـ 11</b> للخرائط البصرية التفاعلية.</p>
+    </div>
+  </div>
+
   <div class="sec-head" id="books">
-    <div><h2><span>01</span> الكتب والأطالس المرجعية</h2><p>إصدارات HTML تفاعلية ونسخ PDF مصمّمة للطباعة والقراءة الهادئة.</p></div>
+    <div><h2><span>01</span> الكتب والأطالس المرجعية</h2><p>كل كتاب يأتيك بنسختين: <b>HTML تفاعلية</b> (بحث فوري + وضع ليلي/نهاري + تكبير خط) و<b>PDF جاهز للطباعة</b>.</p></div>
   </div>
   <div class="books-grid">
     <div class="book">
       <span class="tag">599 قولاً • 36 صفحة A4</span>
       <h3>كلمات المسيح الخالصة</h3>
-      <p>الأناجيل الأربعة والأبوكريفا وعيسى في القرآن — نصوص حرفية مجرّدة تماماً من تفاسير وتعليقات الكتّاب.</p>
+      <p>إذا أردت أن تقرأ كلام السيد المسيح نفسه كما نُقل، بعيداً عن شروح الكتّاب أو تعليقات التلاميذ:</p>
+      <ul>
+        <li>يجمع <b>453 قولاً</b> من الأناجيل الأربعة (متى، مرقس، لوقا، يوحنا).</li>
+        <li>يضيف <b>127 قولاً</b> من 10 أناجيل أبوكريفا (مثل إنجيل توما).</li>
+        <li>يعرض <b>19 قولاً</b> لعيسى عليه السلام في القرآن للمقارنة المباشرة.</li>
+      </ul>
       <div class="book-actions"><a class="a-html" href="reports/CHRIST_PURE_WORDS_UNIFIED.html">📖 قراءة HTML</a><a class="a-pdf" href="reports/CHRIST_PURE_WORDS_UNIFIED.pdf">📄 PDF</a></div>
     </div>
     <div class="book">
       <span class="tag">المواسم 26–33</span>
       <h3>الأطلس المقارن — الجزء الأول</h3>
-      <p>توافقات وتناقضات الأناجيل والأبوكريفا، العهد القديم، النبوءات، ومقارنة أنبياء العهد القديم الـ 17 بالقرآن.</p>
+      <p>رحلة واضحة في أوجه الاتفاق والاختلاف بين الكتب السماوية والنبوءات:</p>
+      <ul>
+        <li>أين اتفقت الأناجيل الأربعة وأين اختلفت في القصة الواحدة (بأمثلة حرفية).</li>
+        <li>أشهر الفروق العددية والزمنية في أسفار العهد القديم.</li>
+        <li>تحقيق النبوءات والاقتباسات (مثل المزمور 91 والتجربة على الجبل).</li>
+        <li>مقارنة أهداف جميع أسفار الكتاب المقدس الـ 66 مع أهداف القرآن.</li>
+      </ul>
       <div class="book-actions"><a class="a-html" href="reports/FULK_Q_COMPARATIVE_ATLAS_S26_S33.html">📖 قراءة HTML</a><a class="a-pdf" href="reports/FULK_Q_COMPARATIVE_ATLAS_S26_S33.pdf">📄 PDF</a></div>
     </div>
     <div class="book">
-      <span class="tag">المواسم 34–46 • 84 بطاقة</span>
+      <span class="tag">المواسم 34–46 • 84 بطاقة • طبعة ملكية</span>
       <h3>الأطلس المقارن — الجزء الثاني</h3>
-      <p>تباينات العهد القديم، أقوال 13 نبياً، الآفاق الخمسة، النبوءات، الديداكي، القراءات الأربع، والمعيار الموحّد v2 للحديث.</p>
+      <p>أوسع موسوعة مقارنة مبسّطة في المشروع، مصمّمة بغلاف ملكي وفهرس للمواسم:</p>
+      <ul>
+        <li>مقارنة أقوال ومواقف <b>13 نبياً</b> (نوح، إبراهيم، لوط، يوسف، موسى، هارون، داود، سليمان، أيوب، يونس...).</li>
+        <li>النبوءات التي تحقّقت حرفياً والتي لم تتحقّق في العهد القديم والقرآن.</li>
+        <li>العصمة والألوهية وأسفار الحكمة والشرائع العملية (السبت، الصيام، الصدقة، القصاص).</li>
+        <li>استكشاف الديداكي والتفاسير الستة والقراءات الأربع والمعيار الموحّد v2 لكتب الحديث التسعة.</li>
+      </ul>
       <div class="book-actions"><a class="a-html" href="reports/FULK_Q_COMPARATIVE_ATLAS_S34_S46.html">📖 قراءة HTML</a><a class="a-pdf" href="reports/FULK_Q_COMPARATIVE_ATLAS_S34_S46.pdf">📄 PDF</a></div>
     </div>
     <div class="book">
       <span class="tag">النسخة الجامعة</span>
       <h3>الكتاب المرجعي الرئيسي (Fulk Q)</h3>
-      <p>التجميع المرجعي الكامل لمنظومة فُلك Q الصوتية واللغوية والإحصائية والضوابط العلمية.</p>
+      <p>المدخل الشامل لفهم أسرار اللغة والصوت والبنية الرقمية في النص القرآني:</p>
+      <ul>
+        <li>يشرح كيف نحلّل إيقاع الحروف العربية ومخارجها عبر 19 صفة صوتية.</li>
+        <li>يلخّص أبرز النتائج التي صمدت أمام الاختبارات الإحصائية، ويفصلها عن الادعاءات غير المثبتة.</li>
+        <li>مرجع ممتاز لمن يريد فهم «المنهج العلمي» خلف كل بطاقة في المشروع.</li>
+      </ul>
       <div class="book-actions"><a class="a-html" href="reports/FULK_Q_MASTER_BOOK.html">📖 فتح الكتاب</a></div>
     </div>
+  </div>
+
+  <div class="sec-head" id="glossary">
+    <div><h2><span>✦</span> دليل سريع للمصطلحات (بلغة بسيطة)</h2><p>معاني المصطلحات التي ستقابلك أثناء تصفّح الكتب والبطاقات.</p></div>
+  </div>
+  <div class="gloss-grid">
+    <div class="gloss"><b>الأبوكريفا (Apocrypha)</b><span>أناجيل وكتابات مسيحية قديمة لم تُعتمد رسمياً ضمن الكتاب المقدس الشائع، لكنها محفوظة تاريخياً وتكشف صوراً أخرى لأقوال المسيح (مثل إنجيل توما).</span></div>
+    <div class="gloss"><b>الديداكي (Didache)</b><span>يُعرف بـ «تعليم الرسل الاثني عشر»، وهو من أقدم الكتيّبات المسيحية خارج العهد الجديد، يركّز على التوحيد والصدقة والأخلاق.</span></div>
+    <div class="gloss"><b>الأسفار القانونية الثانية</b><span>مجموعة أسفار قديمة (مثل طوبيا وحكمة سليمان وابن سيراخ) تعتمدها بعض الكنائس وتُغفلها أخرى، وتضم حِكماً وأدعيةً قريبة من روح التوحيد.</span></div>
+    <div class="gloss"><b>حساب الجُمّل (الأبجدية الرقمية)</b><span>نظام تاريخي عربي يعطي كل حرف قيمة عددية (أ=1، ب=2، ج=3...). نستخدمه كأداة قياس إحصائية مقارنة، ولا نبني عليه أحكاماً غيبية.</span></div>
+    <div class="gloss"><b>البصمة الصوتية (19 صفة)</b><span>قياس نُسب مخارج وصفات الحروف العربية (الجهر، الهمس، الشدة، الغُنّة، التفخيم...) لمعرفة الإيقاع الصوتي للنص أو المتحدث.</span></div>
+    <div class="gloss"><b>نقاط التحوّل (CUSUM)</b><span>أداة رياضية تكشف المكان الدقيق داخل السورة الذي يتغيّر فيه إيقاع أو طول الآيات بشكل ملحوظ.</span></div>
   </div>
 
   <div class="sec-head" id="explorers">
