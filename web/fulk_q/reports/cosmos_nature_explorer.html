@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fulk Q — أطلس الكون والمعادن والألوان والأعضاء (67 بنداً)</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121931; --panel-2: #182242;
+      --border: #283663; --text: #eef2ff; --muted: #a6b3d6;
+      --gold: #f0cf6e; --cyan: #58b8c9; --emerald: #38d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #162040 0%, var(--bg) 65%);
+      color: var(--text); line-height: 1.6;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 16, 32, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 20px;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { margin: 0; font-size: 1.3rem; color: var(--gold); }
+    .sub { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .nav-link {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 12px; font-size: 0.84rem; text-decoration: none;
+    }
+    .nav-link:hover { border-color: var(--gold); }
+    main { padding: 20px; }
+    .audits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .audit-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-top: 3px solid var(--gold); border-radius: 12px; padding: 14px;
+    }
+    .audit-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--gold); }
+    .audit-metric { font-size: 1.25rem; font-weight: 800; color: var(--emerald); margin-bottom: 4px; }
+    .audit-desc { font-size: 0.84rem; color: var(--muted); margin: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    input {
+      flex: 1; min-width: 240px; background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.92rem;
+    }
+    .pill {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer;
+    }
+    .pill.active { background: rgba(240, 207, 110, 0.16); color: var(--gold); border-color: var(--gold); }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 24px;
+    }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; font-size: 0.88rem; }
+    th { background: var(--panel-2); color: var(--gold); font-weight: 700; }
+    tr:hover td { background: rgba(88, 184, 201, 0.06); }
+    .section-title { color: var(--cyan); margin: 22px 0 10px; font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <h1>Fulk Q — الأطلس الكوني والطبيعي الشامل (67 بنداً • 2,217 وروداً)</h1>
+        <p class="sub">الأجرام الفلكية • المعادن والأحجار • الألوان • عناصر الطبيعة • أعضاء الإنسان والحواس + مسح «التكرار = الجُمّل»</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/" class="nav-link">البوابة الرئيسية</a>
+        <a href="/cards" class="nav-link">مركز البطاقات 150</a>
+        <a href="/gematria" class="nav-link">أطلس الجُمّل</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2 class="section-title">التدقيقات العلمية والعددية الخاصة</h2>
+    <section class="audits-grid" id="auditsGrid"></section>
+
+    <h2 class="section-title">جدول الـ 67 بنداً الكونية والطبيعية</h2>
+    <section class="controls">
+      <input id="searchInput" type="search" placeholder="ابحث بالاسم أو التصنيف أو رقم الآية..." />
+      <div id="domainPills" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </section>
+    <table>
+      <thead>
+        <tr>
+          <th>البند</th>
+          <th>المجال</th>
+          <th>التكرار</th>
+          <th>الآيات</th>
+          <th>السور</th>
+          <th>جُمّل (نكرة)</th>
+          <th>جُمّل (بـ الـ)</th>
+          <th>أمثلة مراجع</th>
+        </tr>
+      </thead>
+      <tbody id="entriesBody"></tbody>
+    </table>
+
+    <h2 class="section-title">مسح «تطابق التكرار مع الجُمّل» عبر القرآن كله + اختبار العشوائية (10,000 محاكاة)</h2>
+    <div id="nullSummary" style="margin-bottom:12px;color:var(--muted);font-size:0.9rem;"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>اللفظ (LEM)</th>
+          <th>المجرّد</th>
+          <th>النوع</th>
+          <th>التكرار</th>
+          <th>الجُمّل المشرقي</th>
+          <th>الترتيبي</th>
+        </tr>
+      </thead>
+      <tbody id="matchBody"></tbody>
+    </table>
+  </main>
+
+  <script id="atlas-data" type="application/json">{"cosmos": {"schema_version": "1.0", "title": "أطلس الكون والمعادن والألوان والطبيعة وأعضاء الإنسان في القرآن الكريم", "total_domains": 5, "total_entries": 67, "total_mentions": 2217, "zero_count_entries": [], "domains": [{"domain_id": "cosmos", "title_ar": "1. الأجرام والظواهر الفلكية والزمن الكوني", "title_en": "Cosmos, Astronomy & Cosmic Time", "total_entries": 17, "total_mentions": 1026, "entries": [{"name": "الشمس", "lemmas": ["شَمْس"], "count": 33, "unique_verses": 32, "unique_surahs": 28, "gematria_indef": {"normalized": "شمس", "mashriqi": 400, "maghribi": 1340, "ordinal": 49}, "gematria_def": {"normalized": "الشمس", "mashriqi": 431, "maghribi": 1371, "ordinal": 62}, "sample_refs": ["2:258", "6:78", "6:96", "7:54", "10:5"]}, {"name": "القمر", "lemmas": ["قَمَر"], "count": 27, "unique_verses": 26, "unique_surahs": 23, "gematria_indef": {"normalized": "قمر", "mashriqi": 340, "maghribi": 340, "ordinal": 52}, "gematria_def": {"normalized": "القمر", "mashriqi": 371, "maghribi": 371, "ordinal": 65}, "sample_refs": ["6:77", "6:96", "7:54", "10:5", "12:4"]}, {"name": "النجم / النجوم", "lemmas": ["نَجْم"], "count": 13, "unique_verses": 13, "unique_surahs": 12, "gematria_indef": {"normalized": "نجم", "mashriqi": 93, "maghribi": 93, "ordinal": 30}, "gematria_def": {"normalized": "النجم", "mashriqi": 124, "maghribi": 124, "ordinal": 43}, "sample_refs": ["6:97", "7:54", "16:12", "16:16", "22:18"]}, {"name": "الكوكب / الكواكب", "lemmas": ["كَوْكَب"], "count": 5, "unique_verses": 5, "unique_surahs": 5, "gematria_indef": {"normalized": "كوكب", "mashriqi": 48, "maghribi": 48, "ordinal": 30}, "gematria_def": {"normalized": "الكوكب", "mashriqi": 79, "maghribi": 79, "ordinal": 43}, "sample_refs": ["6:76", "12:4", "24:35", "37:6", "82:2"]}, {"name": "البروج", "lemmas": ["بُرُوج"], "count": 4, "unique_verses": 4, "unique_surahs": 4, "gematria_indef": {"normalized": "بروج", "mashriqi": 211, "maghribi": 211, "ordinal": 31}, "gematria_def": {"normalized": "البروج", "mashriqi": 242, "maghribi": 242, "ordinal": 44}, "sample_refs": ["4:78", "15:16", "25:61", "85:1"]}, {"name": "الفَلَك (مدار)", "lemmas": ["فَلَك"], "count": 2, "unique_verses": 2, "unique_surahs": 2, "gematria_indef": {"normalized": "فلك", "mashriqi": 130, "maghribi": 130, "ordinal": 40}, "gematria_def": {"normalized": "الفلك", "mashriqi": 161, "maghribi": 161, "ordinal": 53}, "sample_refs": ["21:33", "36:40"]}, {"name": "الشهاب / الشُهُب", "lemmas": ["شِهاب", "شُهُب"], "count": 5, "unique_verses": 5, "unique_surahs": 4, "gematria_indef": {"normalized": "شهاب", "mashriqi": 308, "maghribi": 1008, "ordinal": 29}, "gematria_def": {"normalized": "الشهاب", "mashriqi": 339, "maghribi": 1039, "ordinal": 42}, "sample_refs": ["15:18", "27:7", "37:10", "72:8", "72:9"]}, {"name": "الطارق", "lemmas": ["طارِق"], "count": 2, "unique_verses": 2, "unique_surahs": 1, "gematria_indef": {"normalized": "طارق", "mashriqi": 310, "maghribi": 310, "ordinal": 49}, "gematria_def": {"normalized": "الطارق", "mashriqi": 341, "maghribi": 341, "ordinal": 62}, "sample_refs": ["86:1", "86:2"]}, {"name": "الشِّعرى", "lemmas": ["شِعْرَى"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "شعري", "mashriqi": 580, "maghribi": 1280, "ordinal": 67}, "gematria_def": {"normalized": "الشعري", "mashriqi": 611, "maghribi": 1311, "ordinal": 80}, "sample_refs": ["53:49"]}, {"name": "الأهِلّة", "lemmas": ["أَهِلَّة"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "اهله", "mashriqi": 41, "maghribi": 41, "ordinal": 23}, "gematria_def": {"normalized": "الاهله", "mashriqi": 72, "maghribi": 72, "ordinal": 36}, "sample_refs": ["2:189"]}, {"name": "السماء / السماوات", "lemmas": ["سَماء"], "count": 310, "unique_verses": 297, "unique_surahs": 76, "gematria_indef": {"normalized": "سما", "mashriqi": 101, "maghribi": 341, "ordinal": 29}, "gematria_def": {"normalized": "السما", "mashriqi": 132, "maghribi": 372, "ordinal": 42}, "sample_refs": ["2:19", "2:22", "2:29", "2:33", "2:59"]}, {"name": "الأرض", "lemmas": ["أَرْض"], "count": 461, "unique_verses": 440, "unique_surahs": 80, "gematria_indef": {"normalized": "ارض", "mashriqi": 1001, "maghribi": 291, "ordinal": 47}, "gematria_def": {"normalized": "الارض", "mashriqi": 1032, "maghribi": 322, "ordinal": 60}, "sample_refs": ["2:11", "2:22", "2:27", "2:29", "2:30"]}, {"name": "الليل / الليلة", "lemmas": ["لَيْل", "لَيْلَة"], "count": 92, "unique_verses": 81, "unique_surahs": 49, "gematria_indef": {"normalized": "ليل", "mashriqi": 70, "maghribi": 70, "ordinal": 34}, "gematria_def": {"normalized": "الليل", "mashriqi": 101, "maghribi": 101, "ordinal": 47}, "sample_refs": ["2:51", "2:164", "2:187", "2:274", "3:27"]}, {"name": "النهار", "lemmas": ["نَهار"], "count": 57, "unique_verses": 50, "unique_surahs": 34, "gematria_indef": {"normalized": "نهار", "mashriqi": 256, "maghribi": 256, "ordinal": 40}, "gematria_def": {"normalized": "النهار", "mashriqi": 287, "maghribi": 287, "ordinal": 53}, "sample_refs": ["2:164", "2:274", "3:27", "3:72", "3:190"]}, {"name": "الفجر", "lemmas": ["فَجْر"], "count": 6, "unique_verses": 5, "unique_surahs": 5, "gematria_indef": {"normalized": "فجر", "mashriqi": 283, "maghribi": 283, "ordinal": 40}, "gematria_def": {"normalized": "الفجر", "mashriqi": 314, "maghribi": 314, "ordinal": 53}, "sample_refs": ["2:187", "17:78", "24:58", "89:1", "97:5"]}, {"name": "الضحى", "lemmas": ["ضُحًى"], "count": 6, "unique_verses": 6, "unique_surahs": 5, "gematria_indef": {"normalized": "ضحي", "mashriqi": 818, "maghribi": 108, "ordinal": 44}, "gematria_def": {"normalized": "الضحي", "mashriqi": 849, "maghribi": 139, "ordinal": 57}, "sample_refs": ["7:98", "20:59", "79:29", "79:46", "91:1"]}, {"name": "الشفق", "lemmas": ["شَفَق"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "شفق", "mashriqi": 480, "maghribi": 1180, "ordinal": 57}, "gematria_def": {"normalized": "الشفق", "mashriqi": 511, "maghribi": 1211, "ordinal": 70}, "sample_refs": ["84:16"]}]}, {"domain_id": "metals_gems", "title_ar": "2. المعادن والأحجار الكريمة والتربة", "title_en": "Metals, Gems & Earth Materials", "total_entries": 13, "total_mentions": 79, "entries": [{"name": "الحديد", "lemmas": ["حَدِيد"], "count": 6, "unique_verses": 6, "unique_surahs": 6, "gematria_indef": {"normalized": "حديد", "mashriqi": 26, "maghribi": 26, "ordinal": 26}, "gematria_def": {"normalized": "الحديد", "mashriqi": 57, "maghribi": 57, "ordinal": 39}, "sample_refs": ["17:50", "18:96", "22:21", "34:10", "50:22"]}, {"name": "الذهب", "lemmas": ["ذَهَب"], "count": 8, "unique_verses": 8, "unique_surahs": 6, "gematria_indef": {"normalized": "ذهب", "mashriqi": 707, "maghribi": 707, "ordinal": 32}, "gematria_def": {"normalized": "الذهب", "mashriqi": 738, "maghribi": 738, "ordinal": 45}, "sample_refs": ["3:14", "3:91", "9:34", "18:31", "22:23"]}, {"name": "الفضة", "lemmas": ["فِضَّة"], "count": 6, "unique_verses": 6, "unique_surahs": 4, "gematria_indef": {"normalized": "فضه", "mashriqi": 885, "maghribi": 175, "ordinal": 48}, "gematria_def": {"normalized": "الفضه", "mashriqi": 916, "maghribi": 206, "ordinal": 61}, "sample_refs": ["3:14", "9:34", "43:33", "76:15", "76:16"]}, {"name": "النحاس", "lemmas": ["نُحاس"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "نحاس", "mashriqi": 119, "maghribi": 359, "ordinal": 38}, "gematria_def": {"normalized": "النحاس", "mashriqi": 150, "maghribi": 390, "ordinal": 51}, "sample_refs": ["55:35"]}, {"name": "القِطر (النحاس المذاب)", "lemmas": ["قِطْر"], "count": 2, "unique_verses": 2, "unique_surahs": 2, "gematria_indef": {"normalized": "قطر", "mashriqi": 309, "maghribi": 309, "ordinal": 48}, "gematria_def": {"normalized": "القطر", "mashriqi": 340, "maghribi": 340, "ordinal": 61}, "sample_refs": ["18:96", "34:12"]}, {"name": "اللؤلؤ", "lemmas": ["لُؤْلُؤ"], "count": 6, "unique_verses": 6, "unique_surahs": 6, "gematria_indef": {"normalized": "لولو", "mashriqi": 72, "maghribi": 72, "ordinal": 36}, "gematria_def": {"normalized": "اللولو", "mashriqi": 103, "maghribi": 103, "ordinal": 49}, "sample_refs": ["22:23", "35:33", "52:24", "55:22", "56:23"]}, {"name": "المرجان", "lemmas": ["مَرْجان"], "count": 2, "unique_verses": 2, "unique_surahs": 1, "gematria_indef": {"normalized": "مرجان", "mashriqi": 294, "maghribi": 294, "ordinal": 51}, "gematria_def": {"normalized": "المرجان", "mashriqi": 325, "maghribi": 325, "ordinal": 64}, "sample_refs": ["55:22", "55:58"]}, {"name": "الياقوت", "lemmas": ["ياقُوت"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "ياقوت", "mashriqi": 517, "maghribi": 517, "ordinal": 58}, "gematria_def": {"normalized": "الياقوت", "mashriqi": 548, "maghribi": 548, "ordinal": 71}, "sample_refs": ["55:58"]}, {"name": "الزجاجة", "lemmas": ["زُجاجَة"], "count": 2, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "زجاجه", "mashriqi": 19, "maghribi": 19, "ordinal": 19}, "gematria_def": {"normalized": "الزجاجه", "mashriqi": 50, "maghribi": 50, "ordinal": 32}, "sample_refs": ["24:35"]}, {"name": "الطين", "lemmas": ["طِين"], "count": 12, "unique_verses": 12, "unique_surahs": 11, "gematria_indef": {"normalized": "طين", "mashriqi": 69, "maghribi": 69, "ordinal": 33}, "gematria_def": {"normalized": "الطين", "mashriqi": 100, "maghribi": 100, "ordinal": 46}, "sample_refs": ["3:49", "5:110", "6:2", "7:12", "17:61"]}, {"name": "الصلصال", "lemmas": ["صَلْصال"], "count": 4, "unique_verses": 4, "unique_surahs": 2, "gematria_indef": {"normalized": "صلصال", "mashriqi": 241, "maghribi": 181, "ordinal": 61}, "gematria_def": {"normalized": "الصلصال", "mashriqi": 272, "maghribi": 212, "ordinal": 74}, "sample_refs": ["15:26", "15:28", "15:33", "55:14"]}, {"name": "التراب", "lemmas": ["تُراب"], "count": 17, "unique_verses": 17, "unique_surahs": 15, "gematria_indef": {"normalized": "تراب", "mashriqi": 603, "maghribi": 603, "ordinal": 45}, "gematria_def": {"normalized": "التراب", "mashriqi": 634, "maghribi": 634, "ordinal": 58}, "sample_refs": ["2:264", "3:59", "13:5", "16:59", "18:37"]}, {"name": "الحجر / الحجارة", "lemmas": ["حَجَر", "حِجارَة"], "count": 12, "unique_verses": 11, "unique_surahs": 9, "gematria_indef": {"normalized": "حجر", "mashriqi": 211, "maghribi": 211, "ordinal": 31}, "gematria_def": {"normalized": "الحجر", "mashriqi": 242, "maghribi": 242, "ordinal": 44}, "sample_refs": ["2:24", "2:60", "2:74", "7:160", "8:32"]}]}, {"domain_id": "colors", "title_ar": "3. الألوان في القرآن الكريم", "title_en": "Colors in the Quran", "total_entries": 8, "total_mentions": 35, "entries": [{"name": "أبيض / بيض / ابيضّت", "lemmas": ["أَبْيَض", "ابْيَضَّتْ"], "count": 11, "unique_verses": 11, "unique_surahs": 10, "gematria_indef": {"normalized": "ابيض", "mashriqi": 813, "maghribi": 103, "ordinal": 39}, "gematria_def": {"normalized": "الابيض", "mashriqi": 844, "maghribi": 134, "ordinal": 52}, "sample_refs": ["2:187", "3:106", "3:107", "7:108", "12:84"]}, {"name": "أسود / سود / اسودّت", "lemmas": ["أَسْوَد", "سُود", "اسْوَدَّتْ", "مُسْوَدّ", "مُسْوَدَّة"], "count": 7, "unique_verses": 6, "unique_surahs": 6, "gematria_indef": {"normalized": "اسود", "mashriqi": 71, "maghribi": 311, "ordinal": 26}, "gematria_def": {"normalized": "الاسود", "mashriqi": 102, "maghribi": 342, "ordinal": 39}, "sample_refs": ["2:187", "3:106", "16:58", "35:27", "39:60"]}, {"name": "أخضر / خضر / مخضرّة", "lemmas": ["أَخْضَر", "خُضْر", "خَضِر", "مُخْضَرَّة"], "count": 8, "unique_verses": 8, "unique_surahs": 7, "gematria_indef": {"normalized": "اخضر", "mashriqi": 1601, "maghribi": 891, "ordinal": 71}, "gematria_def": {"normalized": "الاخضر", "mashriqi": 1632, "maghribi": 922, "ordinal": 84}, "sample_refs": ["6:99", "12:43", "12:46", "18:31", "22:63"]}, {"name": "أصفر / صفراء / مصفرّ", "lemmas": ["صَفْراء", "صُفْر", "مُصْفَرّ"], "count": 5, "unique_verses": 5, "unique_surahs": 5, "gematria_indef": {"normalized": "اصفر", "mashriqi": 371, "maghribi": 341, "ordinal": 56}, "gematria_def": {"normalized": "الاصفر", "mashriqi": 402, "maghribi": 372, "ordinal": 69}, "sample_refs": ["2:69", "30:51", "39:21", "57:20", "77:33"]}, {"name": "أحمر / حُمر", "lemmas": ["حُمْر"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "احمر", "mashriqi": 249, "maghribi": 249, "ordinal": 42}, "gematria_def": {"normalized": "الاحمر", "mashriqi": 280, "maghribi": 280, "ordinal": 55}, "sample_refs": ["35:27"]}, {"name": "أزرق / زُرق", "lemmas": ["زُرْق"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "ازرق", "mashriqi": 308, "maghribi": 308, "ordinal": 47}, "gematria_def": {"normalized": "الازرق", "mashriqi": 339, "maghribi": 339, "ordinal": 60}, "sample_refs": ["20:102"]}, {"name": "أحوى (أخضر داكن)", "lemmas": ["أَحْوَى"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "احوي", "mashriqi": 25, "maghribi": 25, "ordinal": 25}, "gematria_def": {"normalized": "الاحوي", "mashriqi": 56, "maghribi": 56, "ordinal": 38}, "sample_refs": ["87:5"]}, {"name": "مُدهامّتان (شديدتا الخضرة)", "lemmas": ["مُدْهامَّتان"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "مدهامتان", "mashriqi": 541, "maghribi": 541, "ordinal": 73}, "gematria_def": {"normalized": "المدهامتان", "mashriqi": 572, "maghribi": 572, "ordinal": 86}, "sample_refs": ["55:64"]}]}, {"domain_id": "nature_weather", "title_ar": "4. عناصر الطبيعة والماء والطقس", "title_en": "Nature Elements, Water & Weather", "total_entries": 16, "total_mentions": 480, "entries": [{"name": "البحر / البحار / الأبحر", "lemmas": ["بَحْر"], "count": 41, "unique_verses": 39, "unique_surahs": 25, "gematria_indef": {"normalized": "بحر", "mashriqi": 210, "maghribi": 210, "ordinal": 30}, "gematria_def": {"normalized": "البحر", "mashriqi": 241, "maghribi": 241, "ordinal": 43}, "sample_refs": ["2:50", "2:164", "5:96", "6:59", "6:63"]}, {"name": "البرّ (اليابسة فقط)", "lemmas": ["بَرّ"], "count": 13, "unique_verses": 13, "unique_surahs": 9, "gematria_indef": {"normalized": "بر", "mashriqi": 202, "maghribi": 202, "ordinal": 22}, "gematria_def": {"normalized": "البر", "mashriqi": 233, "maghribi": 233, "ordinal": 35}, "sample_refs": ["5:96", "6:59", "6:63", "6:97", "10:22"]}, {"name": "الماء", "lemmas": ["ماء"], "count": 63, "unique_verses": 60, "unique_surahs": 41, "gematria_indef": {"normalized": "ما", "mashriqi": 41, "maghribi": 41, "ordinal": 14}, "gematria_def": {"normalized": "الما", "mashriqi": 72, "maghribi": 72, "ordinal": 27}, "sample_refs": ["2:22", "2:74", "2:164", "4:43", "5:6"]}, {"name": "المطر", "lemmas": ["مَطَر"], "count": 7, "unique_verses": 5, "unique_surahs": 5, "gematria_indef": {"normalized": "مطر", "mashriqi": 249, "maghribi": 249, "ordinal": 42}, "gematria_def": {"normalized": "المطر", "mashriqi": 280, "maghribi": 280, "ordinal": 55}, "sample_refs": ["4:102", "7:84", "25:40", "26:173", "27:58"]}, {"name": "الغيث", "lemmas": ["غَيْث"], "count": 3, "unique_verses": 3, "unique_surahs": 3, "gematria_indef": {"normalized": "غيث", "mashriqi": 1510, "maghribi": 1410, "ordinal": 61}, "gematria_def": {"normalized": "الغيث", "mashriqi": 1541, "maghribi": 1441, "ordinal": 74}, "sample_refs": ["31:34", "42:28", "57:20"]}, {"name": "الريح / الرياح", "lemmas": ["رِيح"], "count": 29, "unique_verses": 28, "unique_surahs": 26, "gematria_indef": {"normalized": "ريح", "mashriqi": 218, "maghribi": 218, "ordinal": 38}, "gematria_def": {"normalized": "الريح", "mashriqi": 249, "maghribi": 249, "ordinal": 51}, "sample_refs": ["2:164", "3:117", "7:57", "8:46", "10:22"]}, {"name": "السحاب", "lemmas": ["سَحاب"], "count": 9, "unique_verses": 9, "unique_surahs": 8, "gematria_indef": {"normalized": "سحاب", "mashriqi": 71, "maghribi": 311, "ordinal": 26}, "gematria_def": {"normalized": "السحاب", "mashriqi": 102, "maghribi": 342, "ordinal": 39}, "sample_refs": ["2:164", "7:57", "13:12", "24:40", "24:43"]}, {"name": "الرعد", "lemmas": ["رَعْد"], "count": 2, "unique_verses": 2, "unique_surahs": 2, "gematria_indef": {"normalized": "رعد", "mashriqi": 274, "maghribi": 274, "ordinal": 40}, "gematria_def": {"normalized": "الرعد", "mashriqi": 305, "maghribi": 305, "ordinal": 53}, "sample_refs": ["2:19", "13:13"]}, {"name": "البرق", "lemmas": ["بَرْق"], "count": 5, "unique_verses": 5, "unique_surahs": 4, "gematria_indef": {"normalized": "برق", "mashriqi": 302, "maghribi": 302, "ordinal": 41}, "gematria_def": {"normalized": "البرق", "mashriqi": 333, "maghribi": 333, "ordinal": 54}, "sample_refs": ["2:19", "2:20", "13:12", "24:43", "30:24"]}, {"name": "الجبل / الجبال", "lemmas": ["جَبَل"], "count": 39, "unique_verses": 37, "unique_surahs": 32, "gematria_indef": {"normalized": "جبل", "mashriqi": 35, "maghribi": 35, "ordinal": 17}, "gematria_def": {"normalized": "الجبل", "mashriqi": 66, "maghribi": 66, "ordinal": 30}, "sample_refs": ["2:260", "7:74", "7:143", "7:171", "11:42"]}, {"name": "النهر / الأنهار", "lemmas": ["نَهَر"], "count": 54, "unique_verses": 51, "unique_surahs": 32, "gematria_indef": {"normalized": "نهر", "mashriqi": 255, "maghribi": 255, "ordinal": 39}, "gematria_def": {"normalized": "النهر", "mashriqi": 286, "maghribi": 286, "ordinal": 52}, "sample_refs": ["2:25", "2:74", "2:249", "2:266", "3:15"]}, {"name": "النور", "lemmas": ["نُور"], "count": 43, "unique_verses": 33, "unique_surahs": 20, "gematria_indef": {"normalized": "نور", "mashriqi": 256, "maghribi": 256, "ordinal": 40}, "gematria_def": {"normalized": "النور", "mashriqi": 287, "maghribi": 287, "ordinal": 53}, "sample_refs": ["2:17", "2:257", "4:174", "5:15", "5:16"]}, {"name": "الظلمات / ظُلمة", "lemmas": ["ظُلُمَة"], "count": 23, "unique_verses": 21, "unique_surahs": 13, "gematria_indef": {"normalized": "ظلمات", "mashriqi": 1371, "maghribi": 1271, "ordinal": 75}, "gematria_def": {"normalized": "الظلمات", "mashriqi": 1402, "maghribi": 1302, "ordinal": 88}, "sample_refs": ["2:17", "2:19", "2:257", "5:16", "6:1"]}, {"name": "النار", "lemmas": ["نار"], "count": 145, "unique_verses": 138, "unique_surahs": 57, "gematria_indef": {"normalized": "نار", "mashriqi": 251, "maghribi": 251, "ordinal": 35}, "gematria_def": {"normalized": "النار", "mashriqi": 282, "maghribi": 282, "ordinal": 48}, "sample_refs": ["2:17", "2:24", "2:39", "2:80", "2:81"]}, {"name": "البَرَد", "lemmas": ["بَرَد"], "count": 1, "unique_verses": 1, "unique_surahs": 1, "gematria_indef": {"normalized": "برد", "mashriqi": 206, "maghribi": 206, "ordinal": 26}, "gematria_def": {"normalized": "البرد", "mashriqi": 237, "maghribi": 237, "ordinal": 39}, "sample_refs": ["24:43"]}, {"name": "الحرّ", "lemmas": ["حَرّ"], "count": 3, "unique_verses": 2, "unique_surahs": 2, "gematria_indef": {"normalized": "حر", "mashriqi": 208, "maghribi": 208, "ordinal": 28}, "gematria_def": {"normalized": "الحر", "mashriqi": 239, "maghribi": 239, "ordinal": 41}, "sample_refs": ["9:81", "16:81"]}]}, {"domain_id": "human_organs_senses", "title_ar": "5. أعضاء الإنسان والحواس", "title_en": "Human Organs & Senses", "total_entries": 13, "total_mentions": 597, "entries": [{"name": "القلب / القلوب", "lemmas": ["قَلْب"], "count": 132, "unique_verses": 124, "unique_surahs": 43, "gematria_indef": {"normalized": "قلب", "mashriqi": 132, "maghribi": 132, "ordinal": 33}, "gematria_def": {"normalized": "القلب", "mashriqi": 163, "maghribi": 163, "ordinal": 46}, "sample_refs": ["2:7", "2:10", "2:74", "2:88", "2:93"]}, {"name": "الفؤاد / الأفئدة", "lemmas": ["فُؤاد"], "count": 16, "unique_verses": 15, "unique_surahs": 13, "gematria_indef": {"normalized": "فواد", "mashriqi": 91, "maghribi": 91, "ordinal": 28}, "gematria_def": {"normalized": "الفواد", "mashriqi": 122, "maghribi": 122, "ordinal": 41}, "sample_refs": ["6:110", "6:113", "11:120", "14:37", "14:43"]}, {"name": "الصدر / الصدور", "lemmas": ["صَدْر"], "count": 44, "unique_verses": 41, "unique_surahs": 30, "gematria_indef": {"normalized": "صدر", "mashriqi": 294, "maghribi": 264, "ordinal": 42}, "gematria_def": {"normalized": "الصدر", "mashriqi": 325, "maghribi": 295, "ordinal": 55}, "sample_refs": ["3:29", "3:118", "3:119", "3:154", "4:90"]}, {"name": "العين / الأعين / العيون", "lemmas": ["عَيْن"], "count": 57, "unique_verses": 55, "unique_surahs": 34, "gematria_indef": {"normalized": "عين", "mashriqi": 130, "maghribi": 130, "ordinal": 40}, "gematria_def": {"normalized": "العين", "mashriqi": 161, "maghribi": 161, "ordinal": 53}, "sample_refs": ["2:60", "3:13", "5:45", "5:83", "7:116"]}, {"name": "الأذن / الآذان", "lemmas": ["أُذُن"], "count": 18, "unique_verses": 16, "unique_surahs": 13, "gematria_indef": {"normalized": "اذن", "mashriqi": 751, "maghribi": 751, "ordinal": 40}, "gematria_def": {"normalized": "الاذن", "mashriqi": 782, "maghribi": 782, "ordinal": 53}, "sample_refs": ["2:19", "4:119", "5:45", "6:25", "7:179"]}, {"name": "اليد / الأيدي", "lemmas": ["يَد"], "count": 120, "unique_verses": 110, "unique_surahs": 47, "gematria_indef": {"normalized": "يد", "mashriqi": 14, "maghribi": 14, "ordinal": 14}, "gematria_def": {"normalized": "اليد", "mashriqi": 45, "maghribi": 45, "ordinal": 27}, "sample_refs": ["2:66", "2:79", "2:95", "2:97", "2:195"]}, {"name": "اللسان / الألسنة", "lemmas": ["لِسان"], "count": 25, "unique_verses": 24, "unique_surahs": 18, "gematria_indef": {"normalized": "لسان", "mashriqi": 141, "maghribi": 381, "ordinal": 42}, "gematria_def": {"normalized": "اللسان", "mashriqi": 172, "maghribi": 412, "ordinal": 55}, "sample_refs": ["3:78", "4:46", "5:78", "14:4", "16:62"]}, {"name": "الرأس / الرؤوس", "lemmas": ["رَأْس"], "count": 18, "unique_verses": 17, "unique_surahs": 15, "gematria_indef": {"normalized": "راس", "mashriqi": 261, "maghribi": 501, "ordinal": 36}, "gematria_def": {"normalized": "الراس", "mashriqi": 292, "maghribi": 532, "ordinal": 49}, "sample_refs": ["2:196", "2:279", "5:6", "7:150", "12:36"]}, {"name": "الوجه / الوجوه", "lemmas": ["وَجْه"], "count": 72, "unique_verses": 66, "unique_surahs": 38, "gematria_indef": {"normalized": "وجه", "mashriqi": 14, "maghribi": 14, "ordinal": 14}, "gematria_def": {"normalized": "الوجه", "mashriqi": 45, "maghribi": 45, "ordinal": 27}, "sample_refs": ["2:112", "2:115", "2:144", "2:149", "2:150"]}, {"name": "السمع / الأسماع", "lemmas": ["سَمْع"], "count": 22, "unique_verses": 21, "unique_surahs": 17, "gematria_indef": {"normalized": "سمع", "mashriqi": 170, "maghribi": 410, "ordinal": 44}, "gematria_def": {"normalized": "السمع", "mashriqi": 201, "maghribi": 441, "ordinal": 57}, "sample_refs": ["2:7", "2:20", "6:46", "10:31", "11:20"]}, {"name": "البصر / الأبصار", "lemmas": ["بَصَر"], "count": 48, "unique_verses": 44, "unique_surahs": 29, "gematria_indef": {"normalized": "بصر", "mashriqi": 292, "maghribi": 262, "ordinal": 40}, "gematria_def": {"normalized": "البصر", "mashriqi": 323, "maghribi": 293, "ordinal": 53}, "sample_refs": ["2:7", "2:20", "3:13", "6:46", "6:103"]}, {"name": "العظم / العظام", "lemmas": ["عَظْم", "عِظام"], "count": 15, "unique_verses": 14, "unique_surahs": 10, "gematria_indef": {"normalized": "عظم", "mashriqi": 1010, "maghribi": 910, "ordinal": 56}, "gematria_def": {"normalized": "العظم", "mashriqi": 1041, "maghribi": 941, "ordinal": 69}, "sample_refs": ["2:259", "6:146", "17:49", "17:98", "19:4"]}, {"name": "الدم / الدماء", "lemmas": ["دَم"], "count": 10, "unique_verses": 10, "unique_surahs": 7, "gematria_indef": {"normalized": "دم", "mashriqi": 44, "maghribi": 44, "ordinal": 17}, "gematria_def": {"normalized": "الدم", "mashriqi": 75, "maghribi": 75, "ordinal": 30}, "sample_refs": ["2:30", "2:84", "2:173", "5:3", "6:145"]}]}], "special_audits": {"iron_audit": {"surah_number": 57, "surah_name": "الحديد", "surah_verses": 29, "gematria_hadid": 26, "gematria_al_hadid": 57, "total_lem_hadid": 6, "refs": ["17:50", "18:96", "22:21", "34:10", "50:22", "57:25"], "note": "حديد = 26 (العدد الذري للحديد Fe)، والحديد = 57 (رقم سورة الحديد وأحد نظائر الحديد المستقرة Fe-57)."}, "sea_land_audit": {"bahr_total_lem": 41, "bahr_singular_or_dual": 38, "bahr_plural_bihar_abhur": 3, "barr_land_only": 13, "yabas_dry_land": 1, "classic_32_vs_13_water_pct": 73.08, "classic_32_vs_13_land_pct": 26.92, "strict_all_bahr_vs_barr_water_pct": 75.93}, "sun_moon_audit": {"sun_count": 33, "moon_count": 27, "co_occurrence_verses": 18, "sun_only_verses": 14, "moon_only_verses": 8, "gematria_sun_indef": 400, "gematria_moon_indef": 340, "surah_numbers": {"الشمس": 91, "القمر": 54}, "sample_both_refs": ["6:96", "7:54", "10:5", "12:4", "13:2", "14:33"]}, "heavens_earth_audit": {"sama_total": 310, "sama_plural_samawat": 190, "sama_singular": 120, "ard_total": 461, "seven_heavens_phrase_verses": ["2:29", "41:12", "65:12", "67:3", "71:15"], "seven_heavens_count": 5}, "hearing_sight_audit": {"sam_total": 22, "basar_total": 48, "co_occurrence_verses": 14, "hearing_before_sight": 13, "sight_before_hearing": 1, "hearing_first_refs": ["2:7", "6:46", "10:31", "16:78", "16:108", "17:36", "23:78", "32:9", "41:20", "41:22", "45:23", "46:26", "67:23"], "sight_first_refs": ["2:20"]}, "surah_resonance": [{"surah": 13, "name": "الرعد", "ayah_count": 43, "gematria_indef": 274, "gematria_def": 305, "mentions_in_own_surah": 1, "mentions_in_quran": 2}, {"surah": 24, "name": "النور", "ayah_count": 64, "gematria_indef": 256, "gematria_def": 287, "mentions_in_own_surah": 7, "mentions_in_quran": 43}, {"surah": 44, "name": "الدخان", "ayah_count": 59, "gematria_indef": 655, "gematria_def": 686, "mentions_in_own_surah": 1, "mentions_in_quran": 2}, {"surah": 53, "name": "النجم", "ayah_count": 62, "gematria_indef": 93, "gematria_def": 124, "mentions_in_own_surah": 1, "mentions_in_quran": 13}, {"surah": 54, "name": "القمر", "ayah_count": 55, "gematria_indef": 340, "gematria_def": 371, "mentions_in_own_surah": 1, "mentions_in_quran": 27}, {"surah": 57, "name": "الحديد", "ayah_count": 29, "gematria_indef": 26, "gematria_def": 57, "mentions_in_own_surah": 1, "mentions_in_quran": 6}, {"surah": 85, "name": "البروج", "ayah_count": 22, "gematria_indef": 211, "gematria_def": 242, "mentions_in_own_surah": 1, "mentions_in_quran": 4}, {"surah": 86, "name": "الطارق", "ayah_count": 17, "gematria_indef": 310, "gematria_def": 341, "mentions_in_own_surah": 2, "mentions_in_quran": 2}, {"surah": 89, "name": "الفجر", "ayah_count": 30, "gematria_indef": 283, "gematria_def": 314, "mentions_in_own_surah": 1, "mentions_in_quran": 6}, {"surah": 91, "name": "الشمس", "ayah_count": 15, "gematria_indef": 400, "gematria_def": 431, "mentions_in_own_surah": 1, "mentions_in_quran": 33}, {"surah": 92, "name": "الليل", "ayah_count": 21, "gematria_indef": 70, "gematria_def": 101, "mentions_in_own_surah": 1, "mentions_in_quran": 92}, {"surah": 93, "name": "الضحى", "ayah_count": 11, "gematria_indef": 818, "gematria_def": 849, "mentions_in_own_surah": 1, "mentions_in_quran": 6}]}}, "count_gem": {"schema_version": "1.0", "title": "مسح ظاهرة تطابق التكرار مع الجُمّل عبر جميع ألفاظ القرآن", "total_lemmas_scanned": 4764, "mashriqi_matches_count": 3, "maghribi_matches_count": 4, "ordinal_matches_count": 11, "surah_number_matches_count": 2, "null_model_mashriqi_10k": {"trials": 10000, "observed": 3, "null_mean": 2.4422, "null_std": 1.5522, "z_score": 0.359, "p_value": 0.44336}, "null_model_ordinal_10k": {"trials": 10000, "observed": 11, "null_mean": 7.7726, "null_std": 2.7722, "z_score": 1.164, "p_value": 0.16058}, "mashriqi_matches": [{"lem": "قَلْب", "normalized": "قلب", "top_tag": "N", "count": 132, "mashriqi": 132, "maghribi": 132, "ordinal": 33}, {"lem": "أَبَى", "normalized": "ابي", "top_tag": "V", "count": 13, "mashriqi": 13, "maghribi": 13, "ordinal": 13}, {"lem": "حاجَّ", "normalized": "حاج", "top_tag": "V", "count": 12, "mashriqi": 12, "maghribi": 12, "ordinal": 12}], "maghribi_matches": [{"lem": "قَلْب", "normalized": "قلب", "top_tag": "N", "count": 132, "mashriqi": 132, "maghribi": 132, "ordinal": 33}, {"lem": "أَصابَ", "normalized": "اصاب", "top_tag": "V", "count": 64, "mashriqi": 94, "maghribi": 64, "ordinal": 22}, {"lem": "أَبَى", "normalized": "ابي", "top_tag": "V", "count": 13, "mashriqi": 13, "maghribi": 13, "ordinal": 13}, {"lem": "حاجَّ", "normalized": "حاج", "top_tag": "V", "count": 12, "mashriqi": 12, "maghribi": 12, "ordinal": 12}], "ordinal_matches": [{"lem": "غَفَرَ", "normalized": "غفر", "top_tag": "V", "count": 65, "mashriqi": 1280, "maghribi": 1180, "ordinal": 65}, {"lem": "قاتَلَ", "normalized": "قاتل", "top_tag": "V", "count": 54, "mashriqi": 531, "maghribi": 531, "ordinal": 54}, {"lem": "عَلَّمَ", "normalized": "علم", "top_tag": "V", "count": 41, "mashriqi": 140, "maghribi": 140, "ordinal": 41}, {"lem": "قامَ", "normalized": "قام", "top_tag": "V", "count": 33, "mashriqi": 141, "maghribi": 141, "ordinal": 33}, {"lem": "قُوَّة", "normalized": "قوه", "top_tag": "N", "count": 30, "mashriqi": 111, "maghribi": 111, "ordinal": 30}, {"lem": "لُوط", "normalized": "لوط", "top_tag": "N", "count": 27, "mashriqi": 45, "maghribi": 45, "ordinal": 27}, {"lem": "ساجِد", "normalized": "ساجد", "top_tag": "N", "count": 23, "mashriqi": 68, "maghribi": 308, "ordinal": 23}, {"lem": "بَرّ", "normalized": "بر", "top_tag": "N", "count": 22, "mashriqi": 202, "maghribi": 202, "ordinal": 22}, {"lem": "بَلَوْ", "normalized": "بلو", "top_tag": "V", "count": 20, "mashriqi": 38, "maghribi": 38, "ordinal": 20}, {"lem": "أَبَى", "normalized": "ابي", "top_tag": "V", "count": 13, "mashriqi": 13, "maghribi": 13, "ordinal": 13}, {"lem": "حاجَّ", "normalized": "حاج", "top_tag": "V", "count": 12, "mashriqi": 12, "maghribi": 12, "ordinal": 12}], "surah_name_matches": [{"surah": 57, "name": "الحديد", "mashriqi_indef": 57, "mashriqi_def": 57, "ordinal_indef": 39, "ordinal_def": 39}, {"surah": 98, "name": "البينة", "mashriqi_indef": 98, "mashriqi_def": 98, "ordinal_indef": 44, "ordinal_def": 44}]}}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
+    const cosmos = DATA.cosmos;
+    const cg = DATA.count_gem;
+    let activeDomain = "ALL";
+
+    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    function renderAudits() {
+      const a = cosmos.special_audits;
+      const cards = [
+        {
+          title: "سورة الحديد (57) والعدد الذري",
+          metric: `حديد = ${a.iron_audit.gematria_hadid} | الحديد = ${a.iron_audit.gematria_al_hadid}`,
+          desc: `ورد LEM:حَدِيد ${a.iron_audit.total_lem_hadid} مرات، وجُمّل النكرة 26 (العدد الذري Fe) والمعرفة 57 (رقم السورة ونظير Fe-57).`
+        },
+        {
+          title: "تقدّم السمع على البصر",
+          metric: `${a.hearing_sight_audit.hearing_before_sight} من أصل ${a.hearing_sight_audit.co_occurrence_verses} آية`,
+          desc: `في 14 آية اجتمعا معاً، تقدّم السمع قبل البصر في 13 آية مقابل آية واحدة (2:20).`
+        },
+        {
+          title: "الشمس والقمر",
+          metric: `الشمس ${a.sun_moon_audit.sun_count} • القمر ${a.sun_moon_audit.moon_count}`,
+          desc: `اجتمعا معاً في ${a.sun_moon_audit.co_occurrence_verses} آية. جُمّل شمس=400 وجُمّل قمر=340.`
+        },
+        {
+          title: "البحر مقابل البرّ (اليابسة)",
+          metric: `${a.sea_land_audit.classic_32_vs_13_water_pct}% : ${a.sea_land_audit.classic_32_vs_13_land_pct}%`,
+          desc: `LEM:بَحْر=${a.sea_land_audit.bahr_total_lem} (${a.sea_land_audit.bahr_singular_or_dual} مفرد/مثنى) مقابل بَرّ (اليابسة فقط)=${a.sea_land_audit.barr_land_only} + يَبَس (20:77).`
+        },
+        {
+          title: "السماوات السبع والأرض",
+          metric: `السماء ${a.heavens_earth_audit.sama_total} • الأرض ${a.heavens_earth_audit.ard_total}`,
+          desc: `عبارة «سبع سماوات» الصريحة وردت في ${a.heavens_earth_audit.seven_heavens_count} مواضع (${a.heavens_earth_audit.seven_heavens_phrase_verses.join("، ")}).`
+        },
+        {
+          title: "قلب: 132 تكراراً = 132 جُمّل",
+          metric: `${cg.mashriqi_matches_count} لفظاً مطابقاً`,
+          desc: `من أصل ${cg.total_lemmas_scanned} لفظاً، تطابق التكرار مع الجُمّل المشرقي في ${cg.mashriqi_matches_count} ألفاظ فقط.`
+        }
+      ];
+      document.getElementById("auditsGrid").innerHTML = cards.map(c => `
+        <div class="audit-card">
+          <h3>${esc(c.title)}</h3>
+          <div class="audit-metric">${esc(c.metric)}</div>
+          <p class="audit-desc">${esc(c.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderPills() {
+      const pills = [{id: "ALL", title: `الكل (${cosmos.total_entries})`}]
+        .concat(cosmos.domains.map(d => ({id: d.domain_id, title: d.title_ar})));
+      const box = document.getElementById("domainPills");
+      box.innerHTML = pills.map(p => `<button class="pill ${activeDomain === p.id ? "active" : ""}" data-id="${p.id}">${esc(p.title)}</button>`).join("");
+      box.querySelectorAll("button").forEach(b => {
+        b.onclick = () => { activeDomain = b.dataset.id; renderPills(); renderEntries(); };
+      });
+    }
+
+    function renderEntries() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const rows = [];
+      for (const dom of cosmos.domains) {
+        if (activeDomain !== "ALL" && dom.domain_id !== activeDomain) continue;
+        for (const e of dom.entries) {
+          const hay = [e.name, dom.title_ar, ...(e.sample_refs || [])].join(" ").toLowerCase();
+          if (q && !hay.includes(q)) continue;
+          rows.push(`<tr>
+            <td><strong>${esc(e.name)}</strong></td>
+            <td>${esc(dom.title_ar)}</td>
+            <td>${e.count}</td>
+            <td>${e.unique_verses}</td>
+            <td>${e.unique_surahs}</td>
+            <td>${e.gematria_indef.mashriqi}</td>
+            <td>${e.gematria_def.mashriqi}</td>
+            <td>${esc((e.sample_refs || []).join("، "))}</td>
+          </tr>`);
+        }
+      }
+      document.getElementById("entriesBody").innerHTML = rows.join("");
+    }
+
+    function renderMatches() {
+      const nm = cg.null_model_mashriqi_10k;
+      document.getElementById("nullSummary").textContent =
+        `المشرقي: المرصود = ${nm.observed} | المتوسط العشوائي = ${nm.null_mean} ± ${nm.null_std} | z = ${nm.z_score} | p = ${nm.p_value}`;
+      document.getElementById("matchBody").innerHTML = cg.mashriqi_matches.map(r => `
+        <tr>
+          <td><strong>${esc(r.lem)}</strong></td>
+          <td>${esc(r.normalized)}</td>
+          <td>${esc(r.top_tag)}</td>
+          <td>${r.count}</td>
+          <td>${r.mashriqi}</td>
+          <td>${r.ordinal}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").oninput = renderEntries;
+    renderAudits();
+    renderPills();
+    renderEntries();
+    renderMatches();
+  </script>
+</body>
+</html>

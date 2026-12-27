@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أطلس التقارب والتنافر الشامل (15 × 15 كتاباً)</title>
+<style>
+  :root { --bg:#0b1016; --card:#131a23; --border:#263242; --text:#e8eff6; --muted:#92a6bc; --gold:#e0b354; --cyan:#58b8c9; --green:#81c995; --red:#f28b82; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,"Segoe UI",Tahoma,sans-serif; line-height:1.6; }
+  header { padding:24px 20px; border-bottom:1px solid var(--border); background:#101720; text-align:center; }
+  h1 { margin:0 0 6px; color:var(--gold); font-size:1.55rem; }
+  .wrap { max-width:1260px; margin:0 auto; padding:20px; }
+  .two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; margin-bottom:20px; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; }
+  h2 { margin:0 0 12px; font-size:1.15rem; color:var(--cyan); }
+  .pair-row { display:flex; justify-content:space-between; padding:8px 10px; border-bottom:1px solid #1e2835; font-size:0.93rem; }
+  .score { font-weight:800; font-variant-numeric:tabular-nums; direction:ltr; }
+  .table-wrap { overflow-x:auto; }
+  table.mtx { border-collapse:collapse; width:100%; font-size:0.78rem; }
+  table.mtx th, table.mtx td { border:1px solid #222d3b; padding:6px 5px; text-align:center; white-space:nowrap; }
+  table.mtx th { background:#1a2432; color:var(--gold); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+  .bcard { background:#151d28; border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .bcard h3 { margin:0 0 4px; color:var(--gold); font-size:1.06rem; }
+  .fam { color:var(--muted); font-size:0.8rem; margin-bottom:8px; }
+  .wtag { display:inline-block; font-size:0.76rem; padding:2px 7px; margin:2px; border-radius:6px; background:#0d141d; border:1px solid var(--border); color:#cfe0f0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>أطلس التقارب والتنافر الشامل: مصفوفة الـ 15 كتاباً (105 أزواج)</h1>
+  <p style="margin:0;color:var(--muted)">قياس التشابه المعجمي TF-IDF Cosine واستخراج المفردات الفارقة (Log-Odds) عبر الكتب السماوية والحكمية</p>
+</header>
+<div class="wrap">
+  <div class="two-col">
+    <div class="panel">
+      <h2 style="color:var(--green)">أقوى 10 أزواج تقارباً</h2>
+      <div id="closest"></div>
+    </div>
+    <div class="panel">
+      <h2 style="color:var(--red)">أقوى 10 أزواج تنافراً</h2>
+      <div id="farthest"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>المصفوفة التفاعلية (15 × 15)</h2>
+    <div class="table-wrap" id="mtxWrap"></div>
+  </div>
+  <div class="panel">
+    <h2>الخريطة الحرارية البصرية</h2>
+    <img src="charts/convergence_divergence_15x15_heatmap.png" alt="15x15 Heatmap" style="width:100%;border-radius:10px;border:1px solid var(--border)">
+  </div>
+  <div class="panel">
+    <h2>بصمة المفردات الفارقة والأقرب/الأبعد لكل كتاب</h2>
+    <div class="cards" id="profiles"></div>
+  </div>
+</div>
+<script>
+const LABELS = ["القرآن الكريم", "العهد القديم (39)", "الأناجيل الأربعة", "بقية العهد الجديد", "القانونية الثانية", "الديداكي", "الحديث القدسي", "الأربعون النووية", "تاو تي تشينغ", "الدامابادا", "بهاجافاد غيتا", "كونفوشيوس", "الأوبانيشاد", "يوجا سوترا", "كتاب الموتى"];
+const MTX = [[1.0, 0.0977, 0.081, 0.0849, 0.0725, 0.0216, 0.0516, 0.0422, 0.0196, 0.0199, 0.0292, 0.0275, 0.0187, 0.0191, 0.0198], [0.0977, 1.0, 0.2285, 0.2232, 0.2459, 0.0503, 0.0424, 0.036, 0.0462, 0.0456, 0.0715, 0.0692, 0.0502, 0.0526, 0.0598], [0.081, 0.2285, 1.0, 0.2525, 0.1682, 0.0671, 0.0385, 0.0307, 0.0298, 0.0364, 0.0511, 0.0573, 0.0406, 0.0413, 0.039], [0.0849, 0.2232, 0.2525, 1.0, 0.1887, 0.0792, 0.0365, 0.0362, 0.0412, 0.0452, 0.0699, 0.0663, 0.0545, 0.0618, 0.0483], [0.0725, 0.2459, 0.1682, 0.1887, 1.0, 0.082, 0.0341, 0.0341, 0.0875, 0.0911, 0.1157, 0.1259, 0.0876, 0.1008, 0.0927], [0.0216, 0.0503, 0.0671, 0.0792, 0.082, 1.0, 0.0125, 0.0106, 0.0269, 0.0295, 0.0402, 0.0524, 0.0492, 0.0494, 0.0416], [0.0516, 0.0424, 0.0385, 0.0365, 0.0341, 0.0125, 1.0, 0.2778, 0.0071, 0.0096, 0.0149, 0.014, 0.0116, 0.0096, 0.0091], [0.0422, 0.036, 0.0307, 0.0362, 0.0341, 0.0106, 0.2778, 1.0, 0.0083, 0.0123, 0.0163, 0.012, 0.01, 0.0121, 0.019], [0.0196, 0.0462, 0.0298, 0.0412, 0.0875, 0.0269, 0.0071, 0.0083, 1.0, 0.0563, 0.082, 0.1179, 0.0866, 0.1006, 0.0446], [0.0199, 0.0456, 0.0364, 0.0452, 0.0911, 0.0295, 0.0096, 0.0123, 0.0563, 1.0, 0.11, 0.0725, 0.0887, 0.0821, 0.0357], [0.0292, 0.0715, 0.0511, 0.0699, 0.1157, 0.0402, 0.0149, 0.0163, 0.082, 0.11, 1.0, 0.0812, 0.1579, 0.1421, 0.0535], [0.0275, 0.0692, 0.0573, 0.0663, 0.1259, 0.0524, 0.014, 0.012, 0.1179, 0.0725, 0.0812, 1.0, 0.0848, 0.1014, 0.0663], [0.0187, 0.0502, 0.0406, 0.0545, 0.0876, 0.0492, 0.0116, 0.01, 0.0866, 0.0887, 0.1579, 0.0848, 1.0, 0.2064, 0.0658], [0.0191, 0.0526, 0.0413, 0.0618, 0.1008, 0.0494, 0.0096, 0.0121, 0.1006, 0.0821, 0.1421, 0.1014, 0.2064, 1.0, 0.0739], [0.0198, 0.0598, 0.039, 0.0483, 0.0927, 0.0416, 0.0091, 0.019, 0.0446, 0.0357, 0.0535, 0.0663, 0.0658, 0.0739, 1.0]];
+const PROFILES = [{"id":"quran","book":"القرآن الكريم","family":"إبراهيمي / أصلي","content_tokens":54134,"unique_terms":14493,"nearest_neighbor":{"book":"العهد القديم (39)","similarity":0.0977},"farthest_neighbor":{"book":"الأوبانيشاد","similarity":0.0187},"top_distinctive_words":[{"word":"اامنوا","count":263,"log_odds":6.95},{"word":"لهو","count":261,"log_odds":6.94},{"word":"كفروا","count":189,"log_odds":6.62},{"word":"السموت","count":182,"log_odds":6.58},{"word":"انهو","count":162,"log_odds":6.46},{"word":"بهي","count":298,"log_odds":6.38},{"word":"يايها","count":142,"log_odds":6.33},{"word":"ولقد","count":129,"log_odds":6.24}]},{"id":"ot","book":"العهد القديم (39)","family":"إبراهيمي (SVD)","content_tokens":244498,"unique_terms":44369,"nearest_neighbor":{"book":"القانونية الثانية","similarity":0.2459},"farthest_neighbor":{"book":"الأربعون النووية","similarity":0.036},"top_distinctive_words":[{"word":"الاجتماع","count":150,"log_odds":5.1},{"word":"محرقه","count":85,"log_odds":4.54},{"word":"عشايرهم","count":79,"log_odds":4.47},{"word":"ليد","count":79,"log_odds":4.47},{"word":"افرايم","count":158,"log_odds":4.46},{"word":"اخاب","count":78,"log_odds":4.46},{"word":"ايل","count":77,"log_odds":4.44},{"word":"تخم","count":77,"log_odds":4.44}]},{"id":"gospels","book":"الأناجيل الأربعة","family":"إبراهيمي (SVD)","content_tokens":34019,"unique_terms":9266,"nearest_neighbor":{"book":"بقية العهد الجديد","similarity":0.2525},"farthest_neighbor":{"book":"تاو تي تشينغ","similarity":0.0298},"top_distinctive_words":[{"word":"تلاميذه","count":107,"log_odds":5.14},{"word":"والفريسيون","count":20,"log_odds":4.61},{"word":"المعمدان","count":15,"log_odds":4.33},{"word":"كفرناحوم","count":15,"log_odds":4.33},{"word":"اجابهم","count":15,"log_odds":4.33},{"word":"لقيصر","count":14,"log_odds":4.27},{"word":"الفريسيون","count":28,"log_odds":4.24},{"word":"العرس","count":13,"log_odds":4.2}]},{"id":"nt_rest","book":"بقية العهد الجديد","family":"إبراهيمي (SVD)","content_tokens":41496,"unique_terms":13609,"nearest_neighbor":{"book":"الأناجيل الأربعة","similarity":0.2525},"farthest_neighbor":{"book":"الأربعون النووية","similarity":0.0362},"top_distinctive_words":[{"word":"بالمسيح","count":22,"log_odds":4.62},{"word":"بولس","count":146,"log_odds":4.53},{"word":"مكدونيه","count":20,"log_odds":4.53},{"word":"كنيسه","count":19,"log_odds":4.48},{"word":"الكنايس","count":17,"log_odds":4.38},{"word":"افسس","count":17,"log_odds":4.38},{"word":"الموعد","count":16,"log_odds":4.32},{"word":"تيموثاوس","count":14,"log_odds":4.2}]},{"id":"deut","book":"القانونية الثانية","family":"إبراهيمي (مترجم)","content_tokens":65329,"unique_terms":20834,"nearest_neighbor":{"book":"العهد القديم (39)","similarity":0.2459},"farthest_neighbor":{"book":"الحديث القدسي","similarity":0.0341},"top_distinctive_words":[{"word":"الوثنيين","count":47,"log_odds":5.14},{"word":"بطليموس","count":39,"log_odds":4.96},{"word":"يوناتان","count":76,"log_odds":4.92},{"word":"نبوخذ","count":33,"log_odds":4.8},{"word":"انطيوخوس","count":30,"log_odds":4.71},{"word":"نيكانور","count":29,"log_odds":4.67},{"word":"وعظموه","count":28,"log_odds":4.64},{"word":"واستولي","count":24,"log_odds":4.49}]},{"id":"didache","book":"الديداكي","family":"مسيحي مبكر (مترجم)","content_tokens":3543,"unique_terms":1889,"nearest_neighbor":{"book":"القانونية الثانية","similarity":0.082},"farthest_neighbor":{"book":"الأربعون النووية","similarity":0.0106},"top_distinctive_words":[{"word":"برينيوس","count":7,"log_odds":3.99},{"word":"الوثيقه","count":7,"log_odds":3.99},{"word":"الاصح","count":7,"log_odds":3.99},{"word":"نشكرك","count":9,"log_odds":3.52},{"word":"والمعلمين","count":5,"log_odds":3.01},{"word":"لوقا","count":7,"log_odds":2.89},{"word":"المعموديه","count":8,"log_odds":2.72},{"word":"اساقفه","count":5,"log_odds":2.6}]},{"id":"qudsi","book":"الحديث القدسي","family":"إسلامي","content_tokens":2218,"unique_terms":988,"nearest_neighbor":{"book":"الأربعون النووية","similarity":0.2778},"farthest_neighbor":{"book":"تاو تي تشينغ","similarity":0.0071},"top_distinctive_words":[{"word":"وجل","count":16,"log_odds":4.76},{"word":"لقااه","count":6,"log_odds":3.87},{"word":"القران","count":5,"log_odds":3.72},{"word":"هناكم","count":5,"log_odds":3.72},{"word":"والنسايي","count":10,"log_odds":3.63},{"word":"والترمذي","count":10,"log_odds":3.63},{"word":"ماجه","count":15,"log_odds":3.09},{"word":"فلانا","count":5,"log_odds":3.02}]},{"id":"nawawi","book":"الأربعون النووية","family":"إسلامي","content_tokens":1954,"unique_terms":958,"nearest_neighbor":{"book":"الحديث القدسي","similarity":0.2778},"farthest_neighbor":{"book":"تاو تي تشينغ","similarity":0.0083},"top_distinctive_words":[{"word":"الاسلام","count":6,"log_odds":3.87},{"word":"ومسلم","count":12,"log_odds":3.39},{"word":"المسلم","count":5,"log_odds":3.03},{"word":"حرام","count":5,"log_odds":2.62},{"word":"رقم","count":17,"log_odds":2.33},{"word":"عنهما","count":14,"log_odds":2.33},{"word":"صدقه","count":13,"log_odds":2.17},{"word":"الترمذي","count":8,"log_odds":2.05}]},{"id":"tao","book":"تاو تي تشينغ","family":"حكمة شرقية (مترجم)","content_tokens":5352,"unique_terms":3002,"nearest_neighbor":{"book":"كونفوشيوس","similarity":0.1179},"farthest_neighbor":{"book":"الحديث القدسي","similarity":0.0071},"top_distinctive_words":[{"word":"الطاو","count":71,"log_odds":6.16},{"word":"للطاو","count":10,"log_odds":4.28},{"word":"ابدو","count":6,"log_odds":3.83},{"word":"المهاره","count":5,"log_odds":3.68},{"word":"الماهر","count":9,"log_odds":3.09},{"word":"امتلكوا","count":6,"log_odds":2.73},{"word":"وفضيله","count":5,"log_odds":2.58},{"word":"السكون","count":8,"log_odds":2.29}]},{"id":"dhammapada","book":"الدامابادا","family":"حكمة شرقية (مترجم)","content_tokens":5927,"unique_terms":2916,"nearest_neighbor":{"book":"بهاجافاد غيتا","similarity":0.11},"farthest_neighbor":{"book":"الحديث القدسي","similarity":0.0096},"top_distinctive_words":[{"word":"بالبراهمي","count":27,"log_odds":5.21},{"word":"الراهب","count":18,"log_odds":4.82},{"word":"اسميه","count":28,"log_odds":4.55},{"word":"بوذا","count":11,"log_odds":4.36},{"word":"براهمنا","count":11,"log_odds":4.36},{"word":"النيرفانا","count":22,"log_odds":3.91},{"word":"مارا","count":13,"log_odds":3.82},{"word":"المغوي","count":6,"log_odds":3.82}]},{"id":"gita","book":"بهاجافاد غيتا","family":"حكمة شرقية (مترجم)","content_tokens":11608,"unique_terms":5985,"nearest_neighbor":{"book":"الأوبانيشاد","similarity":0.1579},"farthest_neighbor":{"book":"الحديث القدسي","similarity":0.0149},"top_distinctive_words":[{"word":"ارجونا","count":56,"log_odds":5.85},{"word":"كريشنا","count":49,"log_odds":5.72},{"word":"البهاغافاد","count":19,"log_odds":4.8},{"word":"غيتا","count":19,"log_odds":4.8},{"word":"المعنون","count":17,"log_odds":4.7},{"word":"كونتي","count":13,"log_odds":4.45},{"word":"سانجايا","count":8,"log_odds":4.0},{"word":"متخليا","count":8,"log_odds":4.0}]},{"id":"analects","book":"كونفوشيوس","family":"حكمة شرقية (مترجم)","content_tokens":15841,"unique_terms":5763,"nearest_neighbor":{"book":"القانونية الثانية","similarity":0.1259},"farthest_neighbor":{"book":"الأربعون النووية","similarity":0.012},"top_distinctive_words":[{"word":"تسي","count":84,"log_odds":6.2},{"word":"تشي","count":79,"log_odds":6.14},{"word":"كونغ","count":77,"log_odds":6.11},{"word":"والطقوس","count":67,"log_odds":5.98},{"word":"تسزي","count":49,"log_odds":5.67},{"word":"تشانغ","count":43,"log_odds":5.54},{"word":"تشونغ","count":36,"log_odds":5.37},{"word":"تسيه","count":28,"log_odds":5.12}]},{"id":"upanishads","book":"الأوبانيشاد","family":"حكمة شرقية (مترجم)","content_tokens":9782,"unique_terms":4222,"nearest_neighbor":{"book":"يوجا سوترا","similarity":0.2064},"farthest_neighbor":{"book":"الأربعون النووية","similarity":0.01},"top_distinctive_words":[{"word":"الاتمان","count":57,"log_odds":5.89},{"word":"ناكيكيتاس","count":15,"log_odds":4.6},{"word":"ناشيكيتاس","count":12,"log_odds":4.39},{"word":"الاوبانيشاد","count":43,"log_odds":4.23},{"word":"ناكيكتاس","count":9,"log_odds":4.13},{"word":"سابعا","count":7,"log_odds":3.91},{"word":"فيديا","count":7,"log_odds":3.91},{"word":"ناشيكيتا","count":7,"log_odds":3.91}]},{"id":"yoga","book":"يوجا سوترا","family":"حكمة شرقية (مترجم)","content_tokens":16995,"unique_terms":6492,"nearest_neighbor":{"book":"الأوبانيشاد","similarity":0.2064},"farthest_neighbor":{"book":"الحديث القدسي","similarity":0.0096},"top_distinctive_words":[{"word":"النفسيه","count":79,"log_odds":6.13},{"word":"النفسي","count":52,"log_odds":5.02},{"word":"الروحاني","count":77,"log_odds":5.0},{"word":"الروحي","count":170,"log_odds":4.69},{"word":"العوايق","count":16,"log_odds":4.58},{"word":"السوترا","count":13,"log_odds":4.38},{"word":"المرحله","count":13,"log_odds":4.38},{"word":"باتانجالي","count":12,"log_odds":4.31}]},{"id":"book_dead","book":"كتاب الموتى","family":"مصري قديم (مترجم)","content_tokens":6477,"unique_terms":3374,"nearest_neighbor":{"book":"القانونية الثانية","similarity":0.0927},"farthest_neighbor":{"book":"الحديث القدسي","similarity":0.0091},"top_distinctive_words":[{"word":"اوزوريس","count":98,"log_odds":6.46},{"word":"تحوت","count":48,"log_odds":5.76},{"word":"المتوفي","count":38,"log_odds":5.53},{"word":"ماعت","count":25,"log_odds":5.13},{"word":"حورس","count":23,"log_odds":5.05},{"word":"برديه","count":18,"log_odds":4.81},{"word":"الدوات","count":16,"log_odds":4.7},{"word":"ايزيس","count":13,"log_odds":4.51}]}];
+const CLOSEST = [{"book_a":"الحديث القدسي","book_b":"الأربعون النووية","family_a":"إسلامي","family_b":"إسلامي","similarity":0.2778},{"book_a":"الأناجيل الأربعة","book_b":"بقية العهد الجديد","family_a":"إبراهيمي (SVD)","family_b":"إبراهيمي (SVD)","similarity":0.2525},{"book_a":"العهد القديم (39)","book_b":"القانونية الثانية","family_a":"إبراهيمي (SVD)","family_b":"إبراهيمي (مترجم)","similarity":0.2459},{"book_a":"العهد القديم (39)","book_b":"الأناجيل الأربعة","family_a":"إبراهيمي (SVD)","family_b":"إبراهيمي (SVD)","similarity":0.2285},{"book_a":"العهد القديم (39)","book_b":"بقية العهد الجديد","family_a":"إبراهيمي (SVD)","family_b":"إبراهيمي (SVD)","similarity":0.2232},{"book_a":"الأوبانيشاد","book_b":"يوجا سوترا","family_a":"حكمة شرقية (مترجم)","family_b":"حكمة شرقية (مترجم)","similarity":0.2064},{"book_a":"بقية العهد الجديد","book_b":"القانونية الثانية","family_a":"إبراهيمي (SVD)","family_b":"إبراهيمي (مترجم)","similarity":0.1887},{"book_a":"الأناجيل الأربعة","book_b":"القانونية الثانية","family_a":"إبراهيمي (SVD)","family_b":"إبراهيمي (مترجم)","similarity":0.1682},{"book_a":"بهاجافاد غيتا","book_b":"الأوبانيشاد","family_a":"حكمة شرقية (مترجم)","family_b":"حكمة شرقية (مترجم)","similarity":0.1579},{"book_a":"بهاجافاد غيتا","book_b":"يوجا سوترا","family_a":"حكمة شرقية (مترجم)","family_b":"حكمة شرقية (مترجم)","similarity":0.1421}];
+const FARTHEST = [{"book_a":"الحديث القدسي","book_b":"تاو تي تشينغ","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.0071},{"book_a":"الأربعون النووية","book_b":"تاو تي تشينغ","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.0083},{"book_a":"الحديث القدسي","book_b":"كتاب الموتى","family_a":"إسلامي","family_b":"مصري قديم (مترجم)","similarity":0.0091},{"book_a":"الحديث القدسي","book_b":"الدامابادا","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.0096},{"book_a":"الحديث القدسي","book_b":"يوجا سوترا","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.0096},{"book_a":"الأربعون النووية","book_b":"الأوبانيشاد","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.01},{"book_a":"الديداكي","book_b":"الأربعون النووية","family_a":"مسيحي مبكر (مترجم)","family_b":"إسلامي","similarity":0.0106},{"book_a":"الحديث القدسي","book_b":"الأوبانيشاد","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.0116},{"book_a":"الأربعون النووية","book_b":"كونفوشيوس","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.012},{"book_a":"الأربعون النووية","book_b":"يوجا سوترا","family_a":"إسلامي","family_b":"حكمة شرقية (مترجم)","similarity":0.0121}];
+
+document.getElementById('closest').innerHTML = CLOSEST.map((p,i) =>
+  `<div class="pair-row"><span>#${i+1} <b>${p.book_a}</b> &harr; <b>${p.book_b}</b></span><span class="score" style="color:#81c995">${p.similarity.toFixed(4)}</span></div>`
+).join('');
+document.getElementById('farthest').innerHTML = FARTHEST.map((p,i) =>
+  `<div class="pair-row"><span>#${i+1} <b>${p.book_a}</b> &harr; <b>${p.book_b}</b></span><span class="score" style="color:#f28b82">${p.similarity.toFixed(4)}</span></div>`
+).join('');
+
+let tbl = '<table class="mtx"><thead><tr><th>الكتاب</th>' + LABELS.map(l => `<th>${l}</th>`).join('') + '</tr></thead><tbody>';
+for (let i = 0; i < LABELS.length; i++) {
+  tbl += `<tr><th>${LABELS[i]}</th>`;
+  for (let j = 0; j < LABELS.length; j++) {
+    const v = MTX[i][j];
+    const alpha = i === j ? 0.35 : Math.min(0.65, v * 2.1);
+    const bg = i === j ? 'rgba(224,179,84,0.25)' : `rgba(88,184,201,${alpha.toFixed(2)})`;
+    tbl += `<td style="background:${bg}">${i===j ? '1.00' : v.toFixed(3)}</td>`;
+  }
+  tbl += '</tr>';
+}
+tbl += '</tbody></table>';
+document.getElementById('mtxWrap').innerHTML = tbl;
+
+document.getElementById('profiles').innerHTML = PROFILES.map(p => `
+  <div class="bcard">
+    <h3>${p.book}</h3>
+    <div class="fam">${p.family} &bull; ${p.content_tokens.toLocaleString()} كلمة دلالية</div>
+    <div style="font-size:0.84rem;margin-bottom:6px">
+      <span style="color:#81c995">الأقرب:</span> <b>${p.nearest_neighbor.book}</b> (${p.nearest_neighbor.similarity.toFixed(3)})<br>
+      <span style="color:#f28b82">الأبعد:</span> <b>${p.farthest_neighbor.book}</b> (${p.farthest_neighbor.similarity.toFixed(3)})
+    </div>
+    <div>${p.top_distinctive_words.map(w => `<span class="wtag">${w.word}</span>`).join('')}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
